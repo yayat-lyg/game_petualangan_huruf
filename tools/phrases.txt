@@ -1,0 +1,651 @@
+Ayam dimulai dengan huruf apa?
+Ayo bermain dan mengenal huruf!
+Ayo cari huruf a!
+Ayo cari huruf be!
+Ayo cari huruf ce!
+Ayo cari huruf de!
+Ayo cari huruf e!
+Ayo cari huruf ef!
+Ayo cari huruf eks!
+Ayo cari huruf el!
+Ayo cari huruf em!
+Ayo cari huruf en!
+Ayo cari huruf er!
+Ayo cari huruf es!
+Ayo cari huruf fe!
+Ayo cari huruf ge!
+Ayo cari huruf ha!
+Ayo cari huruf i!
+Ayo cari huruf je!
+Ayo cari huruf ka!
+Ayo cari huruf ki!
+Ayo cari huruf o!
+Ayo cari huruf pe!
+Ayo cari huruf te!
+Ayo cari huruf u!
+Ayo cari huruf we!
+Ayo cari huruf ye!
+Ayo cari huruf zet!
+Ayo coba lagi! Cari a besar dan a kecil.
+Ayo coba lagi! Cari be besar dan be kecil.
+Ayo coba lagi! Cari ce besar dan ce kecil.
+Ayo coba lagi! Cari de besar dan de kecil.
+Ayo coba lagi! Cari e besar dan e kecil.
+Ayo coba lagi! Cari ef besar dan ef kecil.
+Ayo coba lagi! Cari eks besar dan eks kecil.
+Ayo coba lagi! Cari el besar dan el kecil.
+Ayo coba lagi! Cari em besar dan em kecil.
+Ayo coba lagi! Cari en besar dan en kecil.
+Ayo coba lagi! Cari er besar dan er kecil.
+Ayo coba lagi! Cari es besar dan es kecil.
+Ayo coba lagi! Cari fe besar dan fe kecil.
+Ayo coba lagi! Cari gambar bola.
+Ayo coba lagi! Cari gambar buku.
+Ayo coba lagi! Cari gambar ikan.
+Ayo coba lagi! Cari gambar mama.
+Ayo coba lagi! Cari gambar mata.
+Ayo coba lagi! Cari gambar papa.
+Ayo coba lagi! Cari gambar sapi.
+Ayo coba lagi! Cari gambar susu.
+Ayo coba lagi! Cari ge besar dan ge kecil.
+Ayo coba lagi! Cari ha besar dan ha kecil.
+Ayo coba lagi! Cari huruf a kecil.
+Ayo coba lagi! Cari huruf a.
+Ayo coba lagi! Cari huruf be kecil.
+Ayo coba lagi! Cari huruf be.
+Ayo coba lagi! Cari huruf ce kecil.
+Ayo coba lagi! Cari huruf ce.
+Ayo coba lagi! Cari huruf de kecil.
+Ayo coba lagi! Cari huruf de.
+Ayo coba lagi! Cari huruf e kecil.
+Ayo coba lagi! Cari huruf e.
+Ayo coba lagi! Cari huruf ef kecil.
+Ayo coba lagi! Cari huruf ef.
+Ayo coba lagi! Cari huruf eks kecil.
+Ayo coba lagi! Cari huruf eks.
+Ayo coba lagi! Cari huruf el kecil.
+Ayo coba lagi! Cari huruf el.
+Ayo coba lagi! Cari huruf em kecil.
+Ayo coba lagi! Cari huruf em.
+Ayo coba lagi! Cari huruf en kecil.
+Ayo coba lagi! Cari huruf en.
+Ayo coba lagi! Cari huruf er kecil.
+Ayo coba lagi! Cari huruf er.
+Ayo coba lagi! Cari huruf es kecil.
+Ayo coba lagi! Cari huruf es.
+Ayo coba lagi! Cari huruf fe kecil.
+Ayo coba lagi! Cari huruf fe.
+Ayo coba lagi! Cari huruf ge kecil.
+Ayo coba lagi! Cari huruf ge.
+Ayo coba lagi! Cari huruf ha kecil.
+Ayo coba lagi! Cari huruf ha.
+Ayo coba lagi! Cari huruf i kecil.
+Ayo coba lagi! Cari huruf i.
+Ayo coba lagi! Cari huruf je kecil.
+Ayo coba lagi! Cari huruf je.
+Ayo coba lagi! Cari huruf ka kecil.
+Ayo coba lagi! Cari huruf ka.
+Ayo coba lagi! Cari huruf ki kecil.
+Ayo coba lagi! Cari huruf ki.
+Ayo coba lagi! Cari huruf o kecil.
+Ayo coba lagi! Cari huruf o.
+Ayo coba lagi! Cari huruf pe kecil.
+Ayo coba lagi! Cari huruf pe.
+Ayo coba lagi! Cari huruf te kecil.
+Ayo coba lagi! Cari huruf te.
+Ayo coba lagi! Cari huruf u kecil.
+Ayo coba lagi! Cari huruf u.
+Ayo coba lagi! Cari huruf we kecil.
+Ayo coba lagi! Cari huruf we.
+Ayo coba lagi! Cari huruf ye kecil.
+Ayo coba lagi! Cari huruf ye.
+Ayo coba lagi! Cari huruf zet kecil.
+Ayo coba lagi! Cari huruf zet.
+Ayo coba lagi! Cari i besar dan i kecil.
+Ayo coba lagi! Cari je besar dan je kecil.
+Ayo coba lagi! Cari ka besar dan ka kecil.
+Ayo coba lagi! Cari ki besar dan ki kecil.
+Ayo coba lagi! Cari o besar dan o kecil.
+Ayo coba lagi! Cari pe besar dan pe kecil.
+Ayo coba lagi! Cari te besar dan te kecil.
+Ayo coba lagi! Cari u besar dan u kecil.
+Ayo coba lagi! Cari we besar dan we kecil.
+Ayo coba lagi! Cari ye besar dan ye kecil.
+Ayo coba lagi! Cari zet besar dan zet kecil.
+Ayo coba lagi! Dengarkan... Ayam... a.
+Ayo coba lagi! Dengarkan... Bola... be.
+Ayo coba lagi! Dengarkan... Cicak... ce.
+Ayo coba lagi! Dengarkan... Domba... de.
+Ayo coba lagi! Dengarkan... Es krim... e.
+Ayo coba lagi! Dengarkan... Foto... ef.
+Ayo coba lagi! Dengarkan... Gajah... ge.
+Ayo coba lagi! Dengarkan... Harimau... ha.
+Ayo coba lagi! Dengarkan... Ikan... i.
+Ayo coba lagi! Dengarkan... Jeruk... je.
+Ayo coba lagi! Dengarkan... Kucing... ka.
+Ayo coba lagi! Dengarkan... Lebah... el.
+Ayo coba lagi! Dengarkan... Mobil... em.
+Ayo coba lagi! Dengarkan... Nanas... en.
+Ayo coba lagi! Dengarkan... Ombak... o.
+Ayo coba lagi! Dengarkan... Pisang... pe.
+Ayo coba lagi! Dengarkan... Quran... ki.
+Ayo coba lagi! Dengarkan... Rumah... er.
+Ayo coba lagi! Dengarkan... Sapi... es.
+Ayo coba lagi! Dengarkan... Tomat... te.
+Ayo coba lagi! Dengarkan... Ular... u.
+Ayo coba lagi! Dengarkan... Vas bunga... fe.
+Ayo coba lagi! Dengarkan... Wortel... we.
+Ayo coba lagi! Dengarkan... Xilofon... eks.
+Ayo coba lagi! Dengarkan... Yoyo... ye.
+Ayo coba lagi! Dengarkan... Zebra... zet.
+Ayo coba lagi! Dengarkan... a.
+Ayo coba lagi! Dengarkan... ba.
+Ayo coba lagi! Dengarkan... be.
+Ayo coba lagi! Dengarkan... bi.
+Ayo coba lagi! Dengarkan... bu.
+Ayo coba lagi! Dengarkan... ce.
+Ayo coba lagi! Dengarkan... de.
+Ayo coba lagi! Dengarkan... e.
+Ayo coba lagi! Dengarkan... ef.
+Ayo coba lagi! Dengarkan... eks.
+Ayo coba lagi! Dengarkan... el.
+Ayo coba lagi! Dengarkan... em.
+Ayo coba lagi! Dengarkan... en.
+Ayo coba lagi! Dengarkan... er.
+Ayo coba lagi! Dengarkan... es.
+Ayo coba lagi! Dengarkan... fe.
+Ayo coba lagi! Dengarkan... ge.
+Ayo coba lagi! Dengarkan... ha.
+Ayo coba lagi! Dengarkan... i.
+Ayo coba lagi! Dengarkan... je.
+Ayo coba lagi! Dengarkan... ka.
+Ayo coba lagi! Dengarkan... ki.
+Ayo coba lagi! Dengarkan... ma.
+Ayo coba lagi! Dengarkan... mi.
+Ayo coba lagi! Dengarkan... mu.
+Ayo coba lagi! Dengarkan... o.
+Ayo coba lagi! Dengarkan... pa.
+Ayo coba lagi! Dengarkan... pe.
+Ayo coba lagi! Dengarkan... pi.
+Ayo coba lagi! Dengarkan... pu.
+Ayo coba lagi! Dengarkan... sa.
+Ayo coba lagi! Dengarkan... si.
+Ayo coba lagi! Dengarkan... su.
+Ayo coba lagi! Dengarkan... te.
+Ayo coba lagi! Dengarkan... u.
+Ayo coba lagi! Dengarkan... we.
+Ayo coba lagi! Dengarkan... ye.
+Ayo coba lagi! Dengarkan... zet.
+Ayo istirahat dulu ya. Sampai jumpa lagi!
+Ayo main, kumpulkan bintang!
+Betul! Ayam dimulai dengan huruf a!
+Betul! Bola dimulai dengan huruf be!
+Betul! Cicak dimulai dengan huruf ce!
+Betul! Domba dimulai dengan huruf de!
+Betul! Es krim dimulai dengan huruf e!
+Betul! Foto dimulai dengan huruf ef!
+Betul! Gajah dimulai dengan huruf ge!
+Betul! Harimau dimulai dengan huruf ha!
+Betul! Ikan dimulai dengan huruf i!
+Betul! Jeruk dimulai dengan huruf je!
+Betul! Kucing dimulai dengan huruf ka!
+Betul! Lebah dimulai dengan huruf el!
+Betul! Mobil dimulai dengan huruf em!
+Betul! Nanas dimulai dengan huruf en!
+Betul! Ombak dimulai dengan huruf o!
+Betul! Pisang dimulai dengan huruf pe!
+Betul! Quran dimulai dengan huruf ki!
+Betul! Rumah dimulai dengan huruf er!
+Betul! Sapi dimulai dengan huruf es!
+Betul! Tomat dimulai dengan huruf te!
+Betul! Ular dimulai dengan huruf u!
+Betul! Vas bunga dimulai dengan huruf fe!
+Betul! Wortel dimulai dengan huruf we!
+Betul! Xilofon dimulai dengan huruf eks!
+Betul! Yoyo dimulai dengan huruf ye!
+Betul! Zebra dimulai dengan huruf zet!
+Bola dimulai dengan huruf apa?
+Cicak dimulai dengan huruf apa?
+Dengarkan.
+Domba dimulai dengan huruf apa?
+Es krim dimulai dengan huruf apa?
+Foto dimulai dengan huruf apa?
+Gajah dimulai dengan huruf apa?
+Halo! Aku Kiko.
+Halo! Aku Kiko. Ayo bermain!
+Harimau dimulai dengan huruf apa?
+Hebat sekali! Kamu pintar!
+Hebat! Ini bola! bola dimulai dengan huruf be.
+Hebat! Ini buku! buku dimulai dengan huruf be.
+Hebat! Ini ikan! ikan dimulai dengan huruf i.
+Hebat! Ini mama! mama dimulai dengan huruf em.
+Hebat! Ini mata! mata dimulai dengan huruf em.
+Hebat! Ini papa! papa dimulai dengan huruf pe.
+Hebat! Ini sapi! sapi dimulai dengan huruf es.
+Hebat! Ini susu! susu dimulai dengan huruf es.
+Hebat! Itu huruf a!
+Hebat! Itu huruf be!
+Hebat! Itu huruf ce!
+Hebat! Itu huruf de!
+Hebat! Itu huruf e!
+Hebat! Itu huruf ef!
+Hebat! Itu huruf eks!
+Hebat! Itu huruf el!
+Hebat! Itu huruf em!
+Hebat! Itu huruf en!
+Hebat! Itu huruf er!
+Hebat! Itu huruf es!
+Hebat! Itu huruf fe!
+Hebat! Itu huruf ge!
+Hebat! Itu huruf ha!
+Hebat! Itu huruf i!
+Hebat! Itu huruf je!
+Hebat! Itu huruf ka!
+Hebat! Itu huruf ki!
+Hebat! Itu huruf o!
+Hebat! Itu huruf pe!
+Hebat! Itu huruf te!
+Hebat! Itu huruf u!
+Hebat! Itu huruf we!
+Hebat! Itu huruf ye!
+Hebat! Itu huruf zet!
+Hebat! Kamu menemukan huruf a!
+Hebat! Kamu menemukan huruf be!
+Hebat! Kamu menemukan huruf ce!
+Hebat! Kamu menemukan huruf de!
+Hebat! Kamu menemukan huruf e!
+Hebat! Kamu menemukan huruf ef!
+Hebat! Kamu menemukan huruf eks!
+Hebat! Kamu menemukan huruf el!
+Hebat! Kamu menemukan huruf em!
+Hebat! Kamu menemukan huruf en!
+Hebat! Kamu menemukan huruf er!
+Hebat! Kamu menemukan huruf es!
+Hebat! Kamu menemukan huruf fe!
+Hebat! Kamu menemukan huruf ge!
+Hebat! Kamu menemukan huruf ha!
+Hebat! Kamu menemukan huruf i!
+Hebat! Kamu menemukan huruf je!
+Hebat! Kamu menemukan huruf ka!
+Hebat! Kamu menemukan huruf ki!
+Hebat! Kamu menemukan huruf o!
+Hebat! Kamu menemukan huruf pe!
+Hebat! Kamu menemukan huruf te!
+Hebat! Kamu menemukan huruf u!
+Hebat! Kamu menemukan huruf we!
+Hebat! Kamu menemukan huruf ye!
+Hebat! Kamu menemukan huruf zet!
+Hebat! ba!
+Hebat! bi!
+Hebat! bu!
+Hebat! ma!
+Hebat! mi!
+Hebat! mu!
+Hebat! pa!
+Hebat! pi!
+Hebat! pu!
+Hebat! sa!
+Hebat! si!
+Hebat! su!
+Hore! a besar dan a kecil!
+Hore! be besar dan be kecil!
+Hore! ce besar dan ce kecil!
+Hore! de besar dan de kecil!
+Hore! e besar dan e kecil!
+Hore! ef besar dan ef kecil!
+Hore! eks besar dan eks kecil!
+Hore! el besar dan el kecil!
+Hore! em besar dan em kecil!
+Hore! en besar dan en kecil!
+Hore! er besar dan er kecil!
+Hore! es besar dan es kecil!
+Hore! fe besar dan fe kecil!
+Hore! ge besar dan ge kecil!
+Hore! ha besar dan ha kecil!
+Hore! i besar dan i kecil!
+Hore! je besar dan je kecil!
+Hore! ka besar dan ka kecil!
+Hore! ki besar dan ki kecil!
+Hore! o besar dan o kecil!
+Hore! pe besar dan pe kecil!
+Hore! te besar dan te kecil!
+Hore! u besar dan u kecil!
+Hore! we besar dan we kecil!
+Hore! ye besar dan ye kecil!
+Hore! zet besar dan zet kecil!
+Huruf a.
+Huruf be.
+Huruf besar!
+Huruf ce.
+Huruf de.
+Huruf e.
+Huruf ef.
+Huruf eks.
+Huruf el.
+Huruf em.
+Huruf en.
+Huruf er.
+Huruf es.
+Huruf fe.
+Huruf gabungan! Huruf besar dan huruf kecil.
+Huruf ge.
+Huruf ha.
+Huruf i.
+Huruf je.
+Huruf ka.
+Huruf kecil!
+Huruf ki.
+Huruf o.
+Huruf pe.
+Huruf te.
+Huruf u.
+Huruf we.
+Huruf ye.
+Huruf zet.
+Ikan dimulai dengan huruf apa?
+Ini buku kata. Pilih satu kata!
+Ini huruf a besar.
+Ini huruf be besar.
+Ini huruf ce besar.
+Ini huruf de besar.
+Ini huruf e besar.
+Ini huruf ef besar.
+Ini huruf eks besar.
+Ini huruf el besar.
+Ini huruf em besar.
+Ini huruf en besar.
+Ini huruf er besar.
+Ini huruf es besar.
+Ini huruf fe besar.
+Ini huruf ge besar.
+Ini huruf ha besar.
+Ini huruf i besar.
+Ini huruf je besar.
+Ini huruf ka besar.
+Ini huruf ki besar.
+Ini huruf o besar.
+Ini huruf pe besar.
+Ini huruf te besar.
+Ini huruf u besar.
+Ini huruf we besar.
+Ini huruf ye besar.
+Ini huruf zet besar.
+Ini kata... bola.
+Ini kata... buku.
+Ini kata... ikan.
+Ini kata... mama.
+Ini kata... mata.
+Ini kata... papa.
+Ini kata... sapi.
+Ini kata... susu.
+Jeruk dimulai dengan huruf apa?
+Kucing dimulai dengan huruf apa?
+Lebah dimulai dengan huruf apa?
+Mana bunyi ba?
+Mana bunyi bi?
+Mana bunyi bu?
+Mana bunyi ma?
+Mana bunyi mi?
+Mana bunyi mu?
+Mana bunyi pa?
+Mana bunyi pi?
+Mana bunyi pu?
+Mana bunyi sa?
+Mana bunyi si?
+Mana bunyi su?
+Mana gambar bola?
+Mana gambar buku?
+Mana gambar ikan?
+Mana gambar mama?
+Mana gambar mata?
+Mana gambar papa?
+Mana gambar sapi?
+Mana gambar susu?
+Mana huruf a kecil?
+Mana huruf be kecil?
+Mana huruf ce kecil?
+Mana huruf de kecil?
+Mana huruf e kecil?
+Mana huruf ef kecil?
+Mana huruf eks kecil?
+Mana huruf el kecil?
+Mana huruf em kecil?
+Mana huruf en kecil?
+Mana huruf er kecil?
+Mana huruf es kecil?
+Mana huruf fe kecil?
+Mana huruf ge kecil?
+Mana huruf ha kecil?
+Mana huruf i kecil?
+Mana huruf je kecil?
+Mana huruf ka kecil?
+Mana huruf ki kecil?
+Mana huruf o kecil?
+Mana huruf pe kecil?
+Mana huruf te kecil?
+Mana huruf u kecil?
+Mana huruf we kecil?
+Mana huruf ye kecil?
+Mana huruf zet kecil?
+Mana pasangan huruf a yang benar?
+Mana pasangan huruf be yang benar?
+Mana pasangan huruf ce yang benar?
+Mana pasangan huruf de yang benar?
+Mana pasangan huruf e yang benar?
+Mana pasangan huruf ef yang benar?
+Mana pasangan huruf eks yang benar?
+Mana pasangan huruf el yang benar?
+Mana pasangan huruf em yang benar?
+Mana pasangan huruf en yang benar?
+Mana pasangan huruf er yang benar?
+Mana pasangan huruf es yang benar?
+Mana pasangan huruf fe yang benar?
+Mana pasangan huruf ge yang benar?
+Mana pasangan huruf ha yang benar?
+Mana pasangan huruf i yang benar?
+Mana pasangan huruf je yang benar?
+Mana pasangan huruf ka yang benar?
+Mana pasangan huruf ki yang benar?
+Mana pasangan huruf o yang benar?
+Mana pasangan huruf pe yang benar?
+Mana pasangan huruf te yang benar?
+Mana pasangan huruf u yang benar?
+Mana pasangan huruf we yang benar?
+Mana pasangan huruf ye yang benar?
+Mana pasangan huruf zet yang benar?
+Mau main apa?
+Mobil dimulai dengan huruf apa?
+Nanas dimulai dengan huruf apa?
+Ombak dimulai dengan huruf apa?
+Pintar! a besar dan a kecil berpasangan!
+Pintar! be besar dan be kecil berpasangan!
+Pintar! ce besar dan ce kecil berpasangan!
+Pintar! de besar dan de kecil berpasangan!
+Pintar! e besar dan e kecil berpasangan!
+Pintar! ef besar dan ef kecil berpasangan!
+Pintar! eks besar dan eks kecil berpasangan!
+Pintar! el besar dan el kecil berpasangan!
+Pintar! em besar dan em kecil berpasangan!
+Pintar! en besar dan en kecil berpasangan!
+Pintar! er besar dan er kecil berpasangan!
+Pintar! es besar dan es kecil berpasangan!
+Pintar! fe besar dan fe kecil berpasangan!
+Pintar! ge besar dan ge kecil berpasangan!
+Pintar! ha besar dan ha kecil berpasangan!
+Pintar! i besar dan i kecil berpasangan!
+Pintar! je besar dan je kecil berpasangan!
+Pintar! ka besar dan ka kecil berpasangan!
+Pintar! ki besar dan ki kecil berpasangan!
+Pintar! o besar dan o kecil berpasangan!
+Pintar! pe besar dan pe kecil berpasangan!
+Pintar! te besar dan te kecil berpasangan!
+Pintar! u besar dan u kecil berpasangan!
+Pintar! we besar dan we kecil berpasangan!
+Pintar! ye besar dan ye kecil berpasangan!
+Pintar! zet besar dan zet kecil berpasangan!
+Pisang dimulai dengan huruf apa?
+Quran dimulai dengan huruf apa?
+Rumah dimulai dengan huruf apa?
+Sapi dimulai dengan huruf apa?
+Tomat dimulai dengan huruf apa?
+Ular dimulai dengan huruf apa?
+Vas bunga dimulai dengan huruf apa?
+Wah, kamu hebat! Lihat bintang-bintangmu!
+Wah, kita sudah bermain lama.
+Wortel dimulai dengan huruf apa?
+Xilofon dimulai dengan huruf apa?
+Yoyo dimulai dengan huruf apa?
+Zebra dimulai dengan huruf apa?
+a
+a besar dan a kecil
+a untuk ayam
+ayam
+ba
+ba!
+be
+be besar dan be kecil
+be untuk bola
+be... a...
+be... i...
+be... u...
+bi
+bi!
+bo... la
+bola
+bu
+bu!
+bu... ku
+buku
+ce
+ce besar dan ce kecil
+ce untuk cicak
+cicak
+de
+de besar dan de kecil
+de untuk domba
+domba
+e
+e besar dan e kecil
+e untuk es krim
+ef
+ef besar dan ef kecil
+ef untuk foto
+eks
+eks besar dan eks kecil
+eks untuk xilofon
+el
+el besar dan el kecil
+el untuk lebah
+em
+em besar dan em kecil
+em untuk mobil
+em... a...
+em... i...
+em... u...
+en
+en besar dan en kecil
+en untuk nanas
+er
+er besar dan er kecil
+er untuk rumah
+es
+es besar dan es kecil
+es krim
+es untuk sapi
+es... a...
+es... i...
+es... u...
+fe
+fe besar dan fe kecil
+fe untuk vas bunga
+foto
+gajah
+ge
+ge besar dan ge kecil
+ge untuk gajah
+ha
+ha besar dan ha kecil
+ha untuk harimau
+harimau
+i
+i besar dan i kecil
+i untuk ikan
+i... kan
+ikan
+je
+je besar dan je kecil
+je untuk jeruk
+jeruk
+ka
+ka besar dan ka kecil
+ka untuk kucing
+ki
+ki besar dan ki kecil
+ki untuk quran
+kucing
+lebah
+ma
+ma!
+ma... ma
+ma... ta
+mama
+mata
+mi
+mi!
+mobil
+mu
+mu!
+nanas
+o
+o besar dan o kecil
+o untuk ombak
+ombak
+pa
+pa!
+pa... pa
+papa
+pe
+pe besar dan pe kecil
+pe untuk pisang
+pe... a...
+pe... i...
+pe... u...
+pi
+pi!
+pisang
+pu
+pu!
+quran
+rumah
+sa
+sa!
+sa... pi
+sapi
+si
+si!
+su
+su!
+su... su
+susu
+te
+te besar dan te kecil
+te untuk tomat
+tomat
+u
+u besar dan u kecil
+u untuk ular
+ular
+vas bunga
+we
+we besar dan we kecil
+we untuk wortel
+wortel
+xilofon
+ye
+ye besar dan ye kecil
+ye untuk yoyo
+yoyo
+zebra
+zet
+zet besar dan zet kecil
+zet untuk zebra

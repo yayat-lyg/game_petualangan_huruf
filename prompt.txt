@@ -1,0 +1,420 @@
+# PROJECT: PETUALANGAN HURUF
+## Android Educational Game for Toddlers (Age 2–3)
+
+Bertindaklah sebagai Senior Android Game Developer, UI/UX Designer khusus aplikasi edukasi anak usia dini, dan Early Childhood Learning Specialist.
+
+Buat aplikasi game Android edukasi bernama **Petualangan Huruf** untuk membantu anak usia 2–3 tahun mengenal alfabet bahasa Indonesia dengan cara bermain.
+
+Aplikasi harus benar-benar berfungsi, interaktif, ringan, ramah anak, dan dapat dijalankan di perangkat Android.
+
+Jangan hanya membuat mockup atau prototype visual. Implementasikan seluruh fitur utama.
+
+---
+
+# 1. TUJUAN APLIKASI
+
+Membantu anak belajar secara bertahap:
+
+1. Mengenali huruf kapital (A–Z).
+2. Mengenali huruf kecil (a–z).
+3. Mencocokkan huruf kapital dan kecil (A–a, B–b, dst.).
+4. Mengenal bunyi huruf.
+5. Menghubungkan huruf dengan gambar dan kosakata.
+6. Mulai mengenal gabungan bunyi dan suku kata sederhana.
+7. Membangun ketertarikan terhadap aktivitas membaca.
+
+Target pengguna adalah anak usia 2–3 tahun dengan kemampuan awal yang berbeda-beda.
+
+PENTING:
+- Jangan menganggap semua anak sudah bisa mengenali huruf.
+- Jangan memaksakan anak mengikuti tingkat kesulitan tertentu.
+- Jangan mengejar kecepatan membaca.
+- Gunakan metode bermain, pengulangan, visual, audio, dan interaksi sederhana.
+- Berikan apresiasi tanpa menghukum kesalahan.
+
+---
+
+# 2. TEKNOLOGI
+
+Gunakan:
+- Android native menggunakan Kotlin.
+- Jetpack Compose untuk UI.
+- Material 3 dengan custom playful design.
+- Android Text-to-Speech untuk pengucapan huruf dan kata.
+- Data lokal menggunakan DataStore atau Room jika diperlukan.
+- Offline-first: seluruh fitur utama harus dapat digunakan tanpa internet.
+
+Prioritaskan arsitektur yang sederhana, modular, dan mudah dikembangkan.
+
+Minimum Android SDK: 26.
+
+---
+
+# 3. DESAIN UI/UX
+
+Buat desain seperti aplikasi game edukasi anak premium.
+
+Karakteristik desain:
+
+- Warna pastel ceria.
+- Background lembut.
+- Tombol besar dan mudah disentuh.
+- Huruf berukuran sangat besar.
+- Ilustrasi hewan, benda, dan karakter lucu.
+- Animasi sederhana dan halus.
+- Tidak menggunakan tampilan seperti aplikasi administrasi.
+- Tidak ada elemen kecil yang sulit disentuh anak.
+- Tidak ada iklan.
+- Tidak ada pembelian dalam aplikasi.
+- Tidak ada tautan eksternal yang bisa diakses anak.
+
+Gunakan bahasa Indonesia.
+
+Tambahkan karakter maskot lucu yang menjadi teman anak selama bermain.
+
+---
+
+# 4. HALAMAN UTAMA
+
+Buat halaman utama dengan judul:
+
+"PETUALANGAN HURUF"
+
+Subtitle:
+"Ayo bermain dan mengenal huruf!"
+
+Tampilkan tiga mode permainan dalam bentuk kartu besar:
+
+A. HURUF BESAR
+- Mengenal alfabet A sampai Z.
+- Fokus mengenali bentuk huruf kapital.
+
+B. HURUF KECIL
+- Mengenal alfabet a sampai z.
+- Fokus mengenali bentuk huruf kecil.
+
+C. HURUF GABUNGAN
+- Mencocokkan huruf kapital dengan huruf kecil.
+- Contoh: A dengan a, B dengan b, C dengan c.
+
+Tambahkan tombol:
+- Belajar Huruf
+- Bermain
+- Buku Kata
+- Progres Belajar
+- Pengaturan Orang Tua
+
+---
+
+# 5. MODE BELAJAR HURUF
+
+Buat halaman pembelajaran interaktif.
+
+Contoh saat anak memilih huruf A:
+
+- Tampilkan huruf A berukuran besar.
+- Tampilkan gambar ayam.
+- Tampilkan teks "A untuk Ayam".
+- Putar suara "A... Ayam".
+- Sediakan tombol suara untuk mengulang pengucapan.
+- Berikan animasi ketika anak menyentuh huruf.
+
+Untuk mode huruf kecil:
+
+- Tampilkan huruf a.
+- Gambar ayam.
+- Teks "a untuk ayam".
+- Audio pengucapan.
+
+Untuk mode gabungan:
+
+- Tampilkan huruf A dan a berdampingan.
+- Audio: "A besar dan a kecil".
+- Berikan animasi untuk menunjukkan keduanya merupakan pasangan.
+
+Sediakan navigasi:
+- Sebelumnya
+- Berikutnya
+- Kembali ke menu
+
+Jangan menampilkan seluruh alfabet sekaligus dalam satu halaman belajar. Berikan satu huruf atau kelompok kecil huruf secara bertahap.
+
+---
+
+# 6. MODE GAME
+
+Buat beberapa jenis permainan.
+
+## GAME 1: CARI HURUF
+
+Instruksi suara:
+"Ayo cari huruf A!"
+
+Tampilkan 3 pilihan huruf dengan ukuran besar.
+
+Contoh:
+A | B | D
+
+Jika benar:
+- Tampilkan animasi bintang.
+- Putar suara "Hebat! Kamu menemukan huruf A!"
+- Berikan efek visual menyenangkan.
+
+Jika salah:
+- Jangan memberikan suara negatif.
+- Berikan petunjuk.
+- Ucapkan "Ayo coba lagi!"
+- Tampilkan animasi ringan.
+
+## GAME 2: COCOKKAN HURUF
+
+Tampilkan satu huruf besar dan tiga pilihan huruf kecil.
+
+Contoh:
+A → pilih a, b, atau d.
+
+Anak harus mencocokkan pasangan yang benar.
+
+Lakukan hal yang sama untuk seluruh alfabet secara bertahap.
+
+## GAME 3: TEMUKAN HURUF DARI GAMBAR
+
+Tampilkan gambar ayam.
+
+Instruksi:
+"Ayam dimulai dengan huruf apa?"
+
+Tampilkan pilihan:
+A, B, C.
+
+Gunakan gambar yang familiar bagi anak.
+
+## GAME 4: PASANGAN HURUF
+
+Tampilkan beberapa pasangan huruf besar dan kecil.
+
+Contoh:
+A - a
+B - b
+C - c
+
+Anak diminta memilih pasangan yang benar.
+
+## GAME 5: DENGARKAN DAN PILIH
+
+Aplikasi menyebutkan bunyi huruf.
+
+Anak memilih huruf yang sesuai dari beberapa pilihan.
+
+Gunakan suara yang jelas dan pelan.
+
+---
+
+# 7. PROGRAM BELAJAR BERTAHAP 30 HARI
+
+Implementasikan kurikulum pembelajaran berikut.
+
+Tahapan bersifat fleksibel. Anak tidak otomatis naik tahap berdasarkan tanggal.
+
+## TAHAP 1: HARI 1–7
+Fokus: Mengenal huruf vokal.
+
+Materi:
+- a, i, u, e, o.
+- Pengenalan huruf kapital A, I, U, E, O.
+- Pengenalan bentuk huruf kecil.
+- Menghubungkan huruf dengan gambar.
+
+Aktivitas:
+- Cari huruf.
+- Dengarkan bunyi.
+- Cocokkan huruf dengan gambar.
+
+## TAHAP 2: HARI 8–14
+Fokus: Mengenal konsonan.
+
+Materi:
+- m, b, p, s, t.
+- Pasangan kapital dan kecil.
+- M dan m.
+- B dan b.
+- P dan p.
+- S dan s.
+- T dan t.
+
+Aktivitas:
+- Mengenali huruf.
+- Mencari huruf yang disebutkan.
+- Mencocokkan huruf besar dan kecil.
+
+## TAHAP 3: HARI 15–21
+Fokus: Mengenal kata.
+
+Materi:
+- MAMA
+- PAPA
+- BOLA
+- BUKU
+- SUSU
+- MATA
+- IKAN
+- SAPI
+
+Aktivitas:
+- Cocokkan kata dengan gambar.
+- Dengarkan pengucapan kata.
+- Kenali huruf awal kata.
+
+Jangan mengklaim anak sudah bisa membaca hanya karena mengenali gambar.
+
+## TAHAP 4: HARI 22–30
+Fokus: Bunyi dan gabungan sederhana.
+
+Materi:
+- MA, MI, MU.
+- BA, BI, BU.
+- PA, PI, PU.
+- SA, SI, SU.
+- Kata MAMA, PAPA, BOLA, BUKU.
+
+Aktivitas:
+- Menggabungkan bunyi.
+- Mengenal suku kata.
+- Membaca kata bersama audio.
+- Mengulang permainan favorit.
+
+Tahap ini opsional dan hanya dibuka jika anak sudah nyaman dengan pengenalan huruf.
+
+---
+
+# 8. SISTEM PROGRES ANAK
+
+Buat sistem pencatatan perkembangan secara lokal.
+
+Simpan:
+- Huruf yang pernah dikenalkan.
+- Huruf yang berhasil dikenali secara konsisten.
+- Huruf yang masih perlu diulang.
+- Pasangan huruf besar dan kecil yang sudah dikenali.
+- Permainan yang sudah diselesaikan.
+- Materi yang disukai anak.
+
+Jangan menggunakan satu jawaban benar sebagai bukti bahwa anak sudah menguasai huruf.
+
+Gunakan beberapa kesempatan berbeda untuk menentukan status penguasaan.
+
+Status:
+- Belum dikenalkan.
+- Sedang dipelajari.
+- Mulai dikenali.
+- Sudah cukup konsisten.
+
+Sediakan dashboard khusus orang tua untuk melihat perkembangan.
+
+---
+
+# 9. JADWAL BELAJAR
+
+Rekomendasikan aktivitas pendek:
+
+- Pagi: 3 menit.
+- Siang: 3 menit.
+- Malam: 5 menit.
+
+Berikan pengingat yang tidak memaksa.
+
+Jika anak sudah lelah atau tidak tertarik, aktivitas dapat dihentikan kapan saja.
+
+Jangan memberikan hukuman atau kehilangan poin jika anak tidak bermain.
+
+---
+
+# 10. PENGATURAN ORANG TUA
+
+Buat halaman khusus yang tidak mudah diakses anak.
+
+Fitur:
+- Melihat progres.
+- Memilih mode huruf.
+- Mengatur suara.
+- Mengatur musik latar.
+- Mengatur durasi sesi.
+- Mengatur materi yang ingin dikenalkan.
+- Reset progres.
+- Melihat rekomendasi latihan berikutnya.
+
+---
+
+# 11. AUDIO DAN ANIMASI
+
+Audio merupakan bagian penting.
+
+Gunakan:
+- Suara perempuan atau laki-laki yang ramah.
+- Bahasa Indonesia.
+- Pengucapan huruf yang jelas.
+- Pengucapan kata secara alami.
+- Efek suara sederhana.
+- Musik latar yang lembut.
+
+Jangan menggunakan suara yang terlalu cepat atau berlebihan.
+
+Semua audio harus bisa diulang.
+
+Sediakan pengaturan mute.
+
+---
+
+# 12. KEAMANAN DAN PRIVASI ANAK
+
+- Tidak membutuhkan login.
+- Tidak mengumpulkan data pribadi anak.
+- Tidak menggunakan analytics pihak ketiga.
+- Tidak menggunakan iklan.
+- Tidak membutuhkan koneksi internet.
+- Data progres disimpan di perangkat.
+- Tidak ada fitur komunikasi atau chat.
+- Tidak ada akses ke kamera atau mikrofon.
+
+---
+
+# 13. KUALITAS IMPLEMENTASI
+
+Pastikan:
+
+1. Semua tombol berfungsi.
+2. Navigasi antarhalaman berjalan.
+3. Audio dapat dimainkan dan diulang.
+4. Progres tersimpan setelah aplikasi ditutup.
+5. Game bisa dimainkan berulang kali.
+6. Layout menyesuaikan berbagai ukuran layar Android.
+7. Tidak ada crash saat berpindah mode.
+8. Tidak ada placeholder yang dianggap sebagai fitur selesai.
+9. Data kurikulum mudah ditambahkan.
+10. Aplikasi dapat dibuild menjadi APK.
+
+---
+
+# 14. OUTPUT YANG DIHARAPKAN
+
+Kerjakan secara bertahap:
+
+1. Buat struktur proyek Android.
+2. Implementasikan desain UI utama.
+3. Implementasikan tiga mode huruf.
+4. Implementasikan permainan.
+5. Implementasikan audio.
+6. Implementasikan kurikulum 30 hari.
+7. Implementasikan penyimpanan progres.
+8. Implementasikan dashboard orang tua.
+9. Lakukan pengujian.
+10. Build APK debug yang bisa dipasang di Android.
+
+Sebelum mulai coding, jelaskan arsitektur dan struktur folder secara singkat.
+
+Setelah itu langsung implementasikan proyek di current working directory.
+
+Jangan berhenti setelah membuat desain atau memberikan contoh kode. Selesaikan implementasi fitur utama, jalankan build, perbaiki error, dan laporkan hasilnya.
+
+Prioritas utama:
+**Aplikasi harus menyenangkan bagi anak usia 2–3 tahun, mudah digunakan tanpa bantuan teknis orang tua, dan mengikuti tahapan perkembangan belajar membaca yang realistis.**
