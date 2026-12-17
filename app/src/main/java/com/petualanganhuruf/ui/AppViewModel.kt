@@ -40,7 +40,17 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     val repo = AppRepository(app)
     val sound = SoundEngine(app)
-    val speaker = Speaker(app) { speaking -> sound.duck(speaking) }
+    @Volatile private var speakingNow = false
+    @Volatile private var speechEndedAt = 0L
+    val speaker = Speaker(app) { speaking ->
+        speakingNow = speaking
+        if (!speaking) speechEndedAt = android.os.SystemClock.uptimeMillis()
+        sound.duck(speaking)
+    }
+
+    /** Mikrofon harus mengabaikan suara saat Kiko berbicara (dan sesaat sesudahnya) agar tidak mendengar dirinya sendiri. */
+    fun micShouldIgnore(): Boolean =
+        speakingNow || android.os.SystemClock.uptimeMillis() - speechEndedAt < 350
 
     val settings: StateFlow<Settings> = repo.settings.stateIn(viewModelScope, SharingStarted.Eagerly, Settings())
     val progress: StateFlow<Progress> = repo.progress.stateIn(viewModelScope, SharingStarted.Eagerly, Progress())
@@ -56,7 +66,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     var restDue by mutableStateOf(false)
         private set
 
-    private var foreground = true
+    var foreground by mutableStateOf(true)
+        private set
     private var ticker: Job? = null
 
     init {

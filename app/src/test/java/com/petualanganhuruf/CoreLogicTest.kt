@@ -134,7 +134,7 @@ class CoreLogicTest {
 
     @Test fun questionsAreWellFormedForEveryGameAndMode() {
         val gen = QuestionGenerator(Random(7))
-        for (stage in 1..4) for (mode in LetterMode.entries) for (type in GameType.entries) {
+        for (stage in 1..4) for (mode in LetterMode.entries) for (type in GameType.entries.filter { it != GameType.BALLOON }) {
             val s = Settings(stage = stage, stage4Unlocked = true, letterMode = mode)
             repeat(30) {
                 val q = gen.next(type, s, Progress())

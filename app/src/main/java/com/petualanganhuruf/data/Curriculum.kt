@@ -43,6 +43,7 @@ enum class GameType(val title: String, val emoji: String, val minStage: Int, val
     LISTEN("Dengarkan & Pilih", "👂", 1, 0xFFE6D9FF),
     WORD_PICTURE("Kata & Gambar", "📚", 3, 0xFFFFD7C2),
     SYLLABLE("Gabung Bunyi", "🎵", 4, 0xFFC8F2EC),
+    BALLOON("Balon Huruf", "🎈", 1, 0xFFFFD1E8),
 }
 
 data class Stage(

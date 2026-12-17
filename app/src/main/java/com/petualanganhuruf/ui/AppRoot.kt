@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import com.petualanganhuruf.ui.components.BigButton
 import com.petualanganhuruf.ui.components.Mascot
 import com.petualanganhuruf.ui.components.MascotMood
+import com.petualanganhuruf.ui.screens.BalloonScreen
 import com.petualanganhuruf.ui.screens.ChildProgressScreen
 import com.petualanganhuruf.ui.screens.GameScreen
 import com.petualanganhuruf.ui.screens.HomeScreen
@@ -55,7 +56,7 @@ fun AppRoot(vm: AppViewModel) {
                 Screen.Home -> HomeScreen(vm)
                 Screen.Learn -> LearnScreen(vm)
                 Screen.PlayMenu -> PlayMenuScreen(vm)
-                is Screen.Game -> GameScreen(vm, s.type)
+                is Screen.Game -> if (s.type == com.petualanganhuruf.data.GameType.BALLOON) BalloonScreen(vm) else GameScreen(vm, s.type)
                 Screen.WordBook -> WordBookScreen(vm)
                 Screen.ChildProgress -> ChildProgressScreen(vm)
                 Screen.ParentGate -> ParentGateScreen(vm)

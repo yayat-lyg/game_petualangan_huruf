@@ -56,6 +56,7 @@ class QuestionGenerator(private val random: Random = Random.Default) {
         GameType.LISTEN -> listen(settings, progress, avoid)
         GameType.WORD_PICTURE -> wordPicture(settings, progress, avoid)
         GameType.SYLLABLE -> syllable(settings, progress, avoid)
+        GameType.BALLOON -> error("Balon Huruf memakai balloonWaves(), bukan soal pilihan ganda")
     }
 
     // ---------- pilihan target berbobot (yang perlu diulang lebih sering muncul) ----------
@@ -111,6 +112,34 @@ class QuestionGenerator(private val random: Random = Random.Default) {
     private fun <T> withCorrect(correct: T, others: List<T>): Pair<List<T>, Int> {
         val all = (others + correct).shuffled(random)
         return all to all.indexOf(correct)
+    }
+
+    // ---------- GAME 8: Balon Huruf (jawaban dengan suara) ----------
+
+    /**
+     * Gelombang balon: tiap gelombang punya satu huruf target (berbobot, huruf yang masih lemah lebih sering)
+     * dan 2-3 pengecoh. Balon naik pelan; tahap lebih tinggi sedikit lebih cepat dan lebih banyak.
+     */
+    fun balloonWaves(s: Settings, p: Progress, count: Int = BALLOON_WAVES): List<BalloonWave> {
+        val pool = s.activeLetters()
+        val perWave = if (s.stage >= 3) 4 else 3
+        val rise = if (s.stage >= 3) 11_000L else 13_000L
+        val slots = listOf(0.14f, 0.38f, 0.62f, 0.86f)
+        val out = ArrayList<BalloonWave>(count)
+        var last: Char? = null
+        repeat(count) {
+            val lower = useLower(s)
+            val target = pickWeighted(pool, last, { keyFor(it, lower) }, p)
+            last = target
+            val letters = (distractorLetters(target, pool, lower, perWave - 1) + target).shuffled(random)
+            val xs = slots.take(perWave).shuffled(random)
+            val delays = List(perWave) { it * 2_000L }.shuffled(random)
+            out += BalloonWave(
+                target, lower,
+                letters.mapIndexed { i, c -> BalloonSpec(c, lower, xs[i], delays[i], rise, random.nextInt(BALLOON_COLORS)) },
+            )
+        }
+        return out
     }
 
     // ---------- GAME 1: Cari Huruf ----------
@@ -256,5 +285,7 @@ class QuestionGenerator(private val random: Random = Random.Default) {
 
     companion object {
         const val ROUND_SIZE = 5
+        const val BALLOON_WAVES = 10
+        const val BALLOON_COLORS = 6
     }
 }

@@ -2,8 +2,15 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Tidak ada izin internet, kamera, mikrofon, atau lokasi: aplikasi 100% offline. -->
+    <!-- Tidak ada izin internet, kamera, atau lokasi. Mikrofon hanya untuk game "Balon Huruf" (anak menyebut huruf)
+         dan baru diminta saat game itu dibuka; rekaman tidak disimpan. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+
     <queries>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />
         </intent>

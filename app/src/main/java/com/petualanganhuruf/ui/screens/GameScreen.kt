@@ -110,7 +110,7 @@ fun GameScreen(vm: AppViewModel, type: GameType) {
     ScreenFrame(
         background = when (type) {
             GameType.FIND_LETTER, GameType.PAIRS -> Palette.warmGradient
-            GameType.MATCH_CASE, GameType.LISTEN -> Palette.skyGradient
+            GameType.MATCH_CASE, GameType.LISTEN, GameType.BALLOON -> Palette.skyGradient
             GameType.PICTURE_LETTER, GameType.WORD_PICTURE -> Palette.mintGradient
             GameType.SYLLABLE -> Palette.lilacGradient
         },
@@ -395,7 +395,7 @@ private fun OptionCard(
 }
 
 @Composable
-private fun FinishedView(onAgain: () -> Unit, onMenu: () -> Unit, onHome: () -> Unit) {
+internal fun FinishedView(onAgain: () -> Unit, onMenu: () -> Unit, onHome: () -> Unit, extra: String? = null) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -404,6 +404,7 @@ private fun FinishedView(onAgain: () -> Unit, onMenu: () -> Unit, onHome: () -> 
         Mascot(MascotMood.HAPPY, size = 150.dp)
         Text("Hebat sekali! 🎉", style = MaterialTheme.typography.headlineLarge, color = Palette.Ink, textAlign = TextAlign.Center)
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { repeat(5) { StarIcon(true, size = 44.dp) } }
+        if (extra != null) Text(extra, style = MaterialTheme.typography.titleLarge, color = Palette.Ink, textAlign = TextAlign.Center)
         Text("Kamu mendapat satu stiker baru! 🌟", style = MaterialTheme.typography.titleMedium, color = Palette.InkSoft, textAlign = TextAlign.Center)
         Spacer(Modifier.height(6.dp))
         BigButton("Main lagi", Palette.Lemon, Modifier.fillMaxWidth(0.8f), emoji = "🔁", onClick = onAgain)
