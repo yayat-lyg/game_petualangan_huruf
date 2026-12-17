@@ -142,10 +142,18 @@ fun BalloonScreen(vm: AppViewModel) {
         }
     }
     val handleHeard = rememberUpdatedState<(List<String>) -> Boolean> { words ->
-        heardText = words.first()
         val popped = session.hear(words, now)
+        heardText = words.first() + if (popped.isNotEmpty()) "  ✓" else ""
         handlePops.value(popped)
         popped.isNotEmpty()
+    }
+
+    // Teks yang terdengar tampil sebentar, lalu hilang.
+    LaunchedEffect(heardText) {
+        if (heardText.isNotBlank()) {
+            kotlinx.coroutines.delay(3_500)
+            heardText = ""
+        }
     }
 
     val listener = remember {
@@ -164,6 +172,7 @@ fun BalloonScreen(vm: AppViewModel) {
             onNotice = { notice = it },
             onIdle = { talking = false; micReady = false },
             onReady = { micReady = true },
+            onText = { heardText = it },
         )
     }
     DisposableEffect(Unit) { onDispose { listener.destroy() } }
@@ -379,10 +388,10 @@ private fun BalloonField(
                     modifier = Modifier.background(Color.White.copy(alpha = 0.85f), RoundedCornerShape(16.dp)).padding(horizontal = 10.dp, vertical = 4.dp),
                 )
             } else if (tapToTalk) {
-                if (heardProvider().isNotBlank()) HeardPill(heardProvider)
+                HeardPill(heardProvider, waiting = if (talking && micReady) "Mendengarkan…" else "")
                 MicButton(talking, micReady, onMicTap, onMicRelease)
             } else if (!tapMode) {
-                HeardPill(heardProvider)
+                HeardPill(heardProvider, waiting = "Mendengarkan…")
             }
         }
     }
@@ -474,14 +483,27 @@ private fun Balloon(
     }
 }
 
+/** Menampilkan apa yang terdengar dari ucapan pemain (✓ bila cocok dengan balon). */
 @Composable
-private fun HeardPill(heardProvider: () -> String) {
+private fun HeardPill(heardProvider: () -> String, waiting: String) {
     val heard = heardProvider()
-    val shown = "🎤 " + heard.ifBlank { "Mendengarkan…" }
-    Text(
-        shown, fontSize = 14.sp, color = Palette.InkSoft,
-        modifier = Modifier.background(Color.White.copy(alpha = 0.8f), RoundedCornerShape(16.dp)).padding(horizontal = 12.dp, vertical = 4.dp),
-    )
+    if (heard.isBlank() && waiting.isBlank()) return
+    val matched = heard.endsWith("✓")
+    Row(
+        Modifier
+            .background(if (matched) Palette.Mint else Color.White.copy(alpha = 0.92f), RoundedCornerShape(20.dp))
+            .padding(horizontal = 14.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        com.petualanganhuruf.ui.components.Emoji("🎤", 20.dp)
+        if (heard.isBlank()) {
+            Text(waiting, fontSize = 15.sp, color = Palette.InkSoft)
+        } else {
+            Text("Terdengar:", fontSize = 13.sp, color = Palette.InkSoft)
+            Text("“$heard”", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Palette.Ink, maxLines = 1)
+        }
+    }
 }
 
 /** Tombol mikrofon besar: tahan sambil bicara, lepas bila selesai. */

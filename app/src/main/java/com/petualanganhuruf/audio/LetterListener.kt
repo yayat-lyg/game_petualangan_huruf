@@ -36,6 +36,8 @@ class LetterListener(
     private val onIdle: () -> Unit = {},
     /** Mikrofon benar-benar siap menangkap suara (mulai bicara setelah ini). */
     private val onReady: () -> Unit = {},
+    /** Teks terbaik yang terdengar (hasil sementara maupun final), untuk ditampilkan ke pemain. */
+    private val onText: (String) -> Unit = {},
 ) {
     private val appContext = context.applicationContext
     private val main = Handler(Looper.getMainLooper())
@@ -135,6 +137,7 @@ class LetterListener(
         if (list.isEmpty()) return false
         lastHeard = list.first()
         if (shouldIgnore()) return false
+        onText(list.first())
         return onHeard(list)
     }
 
