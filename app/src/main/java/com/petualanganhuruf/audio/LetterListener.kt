@@ -32,6 +32,8 @@ class LetterListener(
     private val onHeard: (List<String>) -> Boolean,
     private val onFatal: (Int) -> Unit,
     private val onNotice: (String?) -> Unit = {},
+    /** Dipanggil saat sesi 'ketuk untuk bicara' berakhir (ada hasil, tidak ada suara, atau error). */
+    private val onIdle: () -> Unit = {},
 ) {
     private val appContext = context.applicationContext
     private val main = Handler(Looper.getMainLooper())
@@ -48,7 +50,7 @@ class LetterListener(
 
             override fun onEndOfSpeech() {
                 // Anak selesai bicara: buka pengenal cadangan sekarang, selagi yang ini menyelesaikan hasil.
-                if (active && dual) startSlot(other(this@Slot))
+                if (active && dual && !once) startSlot(other(this@Slot))
             }
 
             override fun onPartialResults(partialResults: Bundle?) {
@@ -56,24 +58,24 @@ class LetterListener(
                     // Sudah terpakai dari hasil sementara: tutup sesi ini, yang lain mengambil alih.
                     listening = false
                     runCatching { rec?.cancel() }
-                    ensureListening(0)
+                    next(0)
                 }
             }
 
             override fun onResults(results: Bundle?) {
                 listening = false
                 deliver(results)
-                ensureListening(20)
+                next(20)
             }
 
             override fun onError(error: Int) {
                 listening = false
                 when (error) {
-                    SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> { badErrors = 0; ensureListening(30) }
+                    SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> { badErrors = 0; next(30) }
                     SpeechRecognizer.ERROR_RECOGNIZER_BUSY -> {
                         // Dua sesi bersamaan ditolak layanan: pakai satu pengenal saja.
                         if (other(this@Slot).listening && ++standbyRefused >= 2) dual = false
-                        ensureListening(250)
+                        next(250)
                     }
                     SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> fatal(error)
                     ERROR_LANGUAGE_NOT_SUPPORTED, ERROR_LANGUAGE_UNAVAILABLE -> languagePackMissing(this@Slot, error)
@@ -81,9 +83,9 @@ class LetterListener(
                         // Biasanya "sesi sebelumnya belum ditutup": tutup paksa, beri waktu, lalu mulai lagi.
                         runCatching { rec?.cancel() }
                         if (other(this@Slot).listening && ++standbyRefused >= 3) dual = false
-                        if (++badErrors >= 12) fatal(error) else ensureListening(450)
+                        if (++badErrors >= 12) fatal(error) else next(450)
                     }
-                    else -> if (++badErrors >= 6) fatal(error) else ensureListening(600)
+                    else -> if (++badErrors >= 6) fatal(error) else next(600)
                 }
             }
         }
@@ -93,6 +95,8 @@ class LetterListener(
     private fun other(s: Slot) = if (s === slots[0]) slots[1] else slots[0]
 
     private var active = false
+    /** Mode ketuk-untuk-bicara: satu sesi mendengar, lalu berhenti. */
+    private var once = false
     private var dual = true
     private var standbyRefused = 0
     private var badErrors = 0
@@ -179,8 +183,21 @@ class LetterListener(
             r.startListening(intent)
         } catch (e: Exception) {
             s.listening = false
-            if (++badErrors >= 6) fatal(SpeechRecognizer.ERROR_CLIENT) else ensureListening(700)
+            if (++badErrors >= 6) fatal(SpeechRecognizer.ERROR_CLIENT) else next(700)
         }
+    }
+
+    /** Sesi selesai: lanjut mendengar (mode terus) atau berhenti (mode ketuk). */
+    private fun next(delayMs: Long) {
+        if (once) finishOnce() else ensureListening(delayMs)
+    }
+
+    private fun finishOnce() {
+        main.removeCallbacks(onceTimeout)
+        active = false
+        for (s in slots) { s.listening = false }
+        main.removeCallbacks(ensureRunnable)
+        onIdle()
     }
 
     private val ensureRunnable = Runnable {
@@ -194,8 +211,30 @@ class LetterListener(
         main.postDelayed(ensureRunnable, delayMs)
     }
 
-    /** Mulai mendengarkan. False bila HP tidak punya layanan pengenal suara sama sekali. */
+    /** Ketuk untuk bicara: satu sesi mendengar. False bila HP tidak punya pengenal suara. */
+    fun listenOnce(): Boolean {
+        if (active) return true
+        if (slots[0].rec == null && !createRecognizers(preferOnDevice = true)) return false
+        once = true
+        active = true
+        badErrors = 0
+        main.removeCallbacks(ensureRunnable)
+        startSlot(slots[0])
+        // Pengaman: sesi yang tidak pernah menjawab tidak boleh membuat tombol macet.
+        main.postDelayed(onceTimeout, ONCE_TIMEOUT_MS)
+        return true
+    }
+
+    private val onceTimeout = Runnable {
+        if (once && active) {
+            for (s in slots) { s.listening = false; runCatching { s.rec?.cancel() } }
+            finishOnce()
+        }
+    }
+
+    /** Mulai mendengarkan terus-menerus. False bila HP tidak punya layanan pengenal suara sama sekali. */
     fun start(): Boolean {
+        once = false
         if (active) return true
         if (slots[0].rec == null && !createRecognizers(preferOnDevice = true)) return false
         active = true
@@ -206,7 +245,9 @@ class LetterListener(
 
     fun stop() {
         active = false
+        once = false
         main.removeCallbacks(ensureRunnable)
+        main.removeCallbacks(onceTimeout)
         for (s in slots) { s.listening = false; runCatching { s.rec?.cancel() } }
     }
 
@@ -230,6 +271,7 @@ class LetterListener(
         const val ERROR_LANGUAGE_NOT_SUPPORTED = 12
         const val ERROR_LANGUAGE_UNAVAILABLE = 13
         private const val MAX_PACK_RETRIES = 20
+        private const val ONCE_TIMEOUT_MS = 6_000L
 
         fun isAvailable(context: Context): Boolean =
             SpeechRecognizer.isRecognitionAvailable(context) ||

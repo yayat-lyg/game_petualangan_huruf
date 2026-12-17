@@ -27,6 +27,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
@@ -101,6 +103,9 @@ fun BalloonScreen(vm: AppViewModel) {
     var burst by remember { mutableIntStateOf(0) }
     var heardText by remember { mutableStateOf("") }
     var onDevice by remember { mutableStateOf(false) }
+    val settings by vm.settings.collectAsState()
+    val tapToTalk = settings.tapToTalk
+    var talking by remember { mutableStateOf(false) }
 
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
         granted = ok
@@ -152,11 +157,12 @@ fun BalloonScreen(vm: AppViewModel) {
                 }
             },
             onNotice = { notice = it },
+            onIdle = { talking = false },
         )
     }
     DisposableEffect(Unit) { onDispose { listener.destroy() } }
 
-    val listening = playing && granted && !tapMode && vm.foreground && !session.finished
+    val listening = playing && granted && !tapMode && !tapToTalk && vm.foreground && !session.finished
     DisposableEffect(listening) {
         if (listening) {
             if (!listener.start()) {
@@ -167,6 +173,11 @@ fun BalloonScreen(vm: AppViewModel) {
             }
         }
         onDispose { listener.stop() }
+    }
+
+    // Mode ketuk-untuk-bicara: pastikan mikrofon mati saat game selesai/ditinggalkan atau mode berubah.
+    DisposableEffect(tapToTalk, session.finished, vm.foreground) {
+        onDispose { listener.stop(); talking = false }
     }
 
     // Satu putaran = satu loop frame. Dihentikan saat aplikasi di latar belakang dan dimulai ulang saat kembali.
@@ -219,6 +230,8 @@ fun BalloonScreen(vm: AppViewModel) {
         when {
             !playing -> BalloonIntro(
                 granted = granted,
+                tapToTalk = tapToTalk,
+                onToggleMode = { vm.updateSettings { it.copy(tapToTalk = !it.tapToTalk) } },
                 onStart = { if (granted) playing = true else permission.launch(Manifest.permission.RECORD_AUDIO) },
                 onTouchOnly = { tapMode = true; notice = "Balon dipecahkan dengan sentuhan."; playing = true },
             )
@@ -234,6 +247,21 @@ fun BalloonScreen(vm: AppViewModel) {
                 tapMode = tapMode,
                 notice = notice,
                 heardProvider = { if (heardText.isBlank()) "" else "“$heardText”" },
+                tapToTalk = tapToTalk && granted && !tapMode,
+                talking = talking,
+                onMicTap = {
+                    if (!talking) {
+                        vm.speaker.stop() // suara Kiko tidak boleh menutupi/mengganggu mikrofon
+                        heardText = ""
+                        if (listener.listenOnce()) {
+                            talking = true
+                            onDevice = listener.onDevice
+                        } else {
+                            tapMode = true
+                            notice = "HP ini tidak punya pengenal suara, jadi balon dipecahkan dengan sentuhan."
+                        }
+                    }
+                },
                 onDevice = onDevice,
                 onTap = { i -> handlePops.value(if (session.pop(i, now)) listOf(i) else emptyList()) },
             )
@@ -243,7 +271,7 @@ fun BalloonScreen(vm: AppViewModel) {
 }
 
 @Composable
-private fun BalloonIntro(granted: Boolean, onStart: () -> Unit, onTouchOnly: () -> Unit) {
+private fun BalloonIntro(granted: Boolean, tapToTalk: Boolean, onToggleMode: () -> Unit, onStart: () -> Unit, onTouchOnly: () -> Unit) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -263,6 +291,10 @@ private fun BalloonIntro(granted: Boolean, onStart: () -> Unit, onTouchOnly: () 
                 modifier = Modifier.fillMaxWidth(0.85f),
             )
         }
+        BigButton(
+            if (tapToTalk) "Mikrofon: ketuk untuk bicara" else "Mikrofon: mendengar terus",
+            Palette.Lemon, Modifier.fillMaxWidth(0.8f), emoji = "🎤", fontSize = 17, minHeight = 56.dp, onClick = onToggleMode,
+        )
         BigButton("Main dengan sentuhan", Color.White, Modifier.fillMaxWidth(0.8f), emoji = "👆", fontSize = 18, minHeight = 60.dp, onClick = onTouchOnly)
     }
 }
@@ -274,6 +306,9 @@ private fun BalloonField(
     tapMode: Boolean,
     notice: String?,
     heardProvider: () -> String,
+    tapToTalk: Boolean,
+    talking: Boolean,
+    onMicTap: () -> Unit,
     onDevice: Boolean,
     onTap: (Int) -> Unit,
 ) {
@@ -320,6 +355,9 @@ private fun BalloonField(
                     notice, fontSize = 13.sp, color = Palette.Ink, textAlign = TextAlign.Center,
                     modifier = Modifier.background(Color.White.copy(alpha = 0.85f), RoundedCornerShape(16.dp)).padding(horizontal = 10.dp, vertical = 4.dp),
                 )
+            } else if (tapToTalk) {
+                if (heardProvider().isNotBlank()) HeardPill(heardProvider)
+                MicButton(talking, onMicTap)
             } else if (!tapMode) {
                 HeardPill(heardProvider)
             }
@@ -416,4 +454,33 @@ private fun HeardPill(heardProvider: () -> String) {
         shown, fontSize = 14.sp, color = Palette.InkSoft,
         modifier = Modifier.background(Color.White.copy(alpha = 0.8f), RoundedCornerShape(16.dp)).padding(horizontal = 12.dp, vertical = 4.dp),
     )
+}
+
+/** Tombol mikrofon besar untuk mode ketuk-untuk-bicara. */
+@Composable
+private fun MicButton(talking: Boolean, onClick: () -> Unit) {
+    val inf = androidx.compose.animation.core.rememberInfiniteTransition(label = "mic")
+    val pulse by inf.animateFloat(
+        1f, 1.12f,
+        androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween(500), androidx.compose.animation.core.RepeatMode.Reverse),
+        label = "pulse",
+    )
+    val scale = if (talking) pulse else 1f
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(
+            Modifier
+                .size(84.dp)
+                .graphicsLayer { scaleX = scale; scaleY = scale }
+                .background(if (talking) Palette.Pink else Palette.Mint, androidx.compose.foundation.shape.CircleShape)
+                .clickable(remember { MutableInteractionSource() }, indication = null, enabled = !talking) { onClick() },
+            contentAlignment = Alignment.Center,
+        ) {
+            com.petualanganhuruf.ui.components.Emoji("🎤", 44.dp)
+        }
+        Text(
+            if (talking) "Ucapkan sekarang…" else "Ketuk lalu ucapkan",
+            fontSize = 14.sp, color = Palette.Ink, fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(top = 2.dp).background(Color.White.copy(alpha = 0.85f), RoundedCornerShape(14.dp)).padding(horizontal = 10.dp, vertical = 2.dp),
+        )
+    }
 }

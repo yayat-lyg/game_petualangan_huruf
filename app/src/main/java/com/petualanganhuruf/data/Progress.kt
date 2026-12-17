@@ -159,6 +159,8 @@ data class Settings(
     val materialChoice: MaterialChoice = MaterialChoice.FOLLOW_STAGE,
     val customLetters: Set<Char> = setOf('A', 'I', 'U', 'E', 'O'),
     val remindersOn: Boolean = true,
+    /** Balon Huruf: mikrofon hanya aktif setelah tombol mikrofon diketuk (bukan mendengar terus). */
+    val tapToTalk: Boolean = false,
 ) {
     /** Huruf yang sedang aktif untuk belajar & bermain. */
     fun activeLetters(): List<Char> = when (materialChoice) {

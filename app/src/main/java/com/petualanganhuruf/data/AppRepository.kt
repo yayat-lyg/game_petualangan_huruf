@@ -30,6 +30,7 @@ class AppRepository(private val context: Context) {
         val material = stringPreferencesKey("material_choice")
         val custom = stringPreferencesKey("custom_letters")
         val reminders = booleanPreferencesKey("reminders_on")
+        val tapToTalk = booleanPreferencesKey("tap_to_talk")
         val progress = stringPreferencesKey("progress_json")
     }
 
@@ -47,6 +48,7 @@ class AppRepository(private val context: Context) {
             materialChoice = p[K.material]?.let { v -> MaterialChoice.entries.firstOrNull { it.name == v } } ?: d.materialChoice,
             customLetters = p[K.custom]?.toSet()?.filter { it.isLetter() }?.toSet() ?: d.customLetters,
             remindersOn = p[K.reminders] ?: d.remindersOn,
+            tapToTalk = p[K.tapToTalk] ?: d.tapToTalk,
         )
     }
 
@@ -65,6 +67,7 @@ class AppRepository(private val context: Context) {
             p[K.material] = s.materialChoice.name
             p[K.custom] = s.customLetters.sorted().joinToString("")
             p[K.reminders] = s.remindersOn
+            p[K.tapToTalk] = s.tapToTalk
         }
     }
 
