@@ -27,7 +27,7 @@ class LetterListener(
     private val onHeard: (List<String>) -> Boolean,
     private val onFatal: (Int) -> Unit,
     private val onNotice: (String?) -> Unit = {},
-) {
+) : VoiceInput {
     private val appContext = context.applicationContext
     private val main = Handler(Looper.getMainLooper())
     private var recognizer: SpeechRecognizer? = null
@@ -38,8 +38,10 @@ class LetterListener(
     private var packRetries = 0
 
     /** True bila pengenalan berjalan di perangkat (bukan layanan umum). */
-    var onDevice: Boolean = false
+    override var onDevice: Boolean = false
         private set
+
+    override val label = "standar"
 
     var lastHeard: String = ""
         private set
@@ -151,7 +153,7 @@ class LetterListener(
     }
 
     /** Mulai mendengarkan. False bila HP tidak punya layanan pengenal suara sama sekali. */
-    fun start(): Boolean {
+    override fun start(): Boolean {
         if (active) return true
         if (recognizer == null && !create(preferOnDevice = true)) return false
         active = true
@@ -173,7 +175,7 @@ class LetterListener(
         }, delayMs)
     }
 
-    fun stop() {
+    override fun stop() {
         active = false
         main.removeCallbacksAndMessages(null)
         runCatching { recognizer?.cancel() }
@@ -186,7 +188,7 @@ class LetterListener(
         recognizer = null
     }
 
-    fun destroy() {
+    override fun destroy() {
         active = false
         destroyRecognizer()
     }
