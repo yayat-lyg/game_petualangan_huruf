@@ -106,3 +106,21 @@ class BalloonTest {
         assertTrue(GameType.BALLOON in Settings(stage = 1).availableGames())
     }
 }
+
+class BalloonTapTest {
+    private fun spec(c: Char, x: Float, delay: Long) = BalloonSpec(c, false, x, delay, 10_000, 0)
+
+    @Test fun onlyTargetBalloonPopsOnTouch() {
+        val s = BalloonSession(listOf(BalloonWave('B', false, listOf(spec('A', .2f, 0), spec('B', .5f, 0), spec('C', .8f, 0))))).also { it.begin(0) }
+        assertEquals(com.petualanganhuruf.game.TapResult.WRONG, s.tap(0, 500))
+        assertEquals(0, s.score)
+        assertTrue(0 !in s.popped)
+        assertTrue(0 in s.wrongTaps)
+        assertEquals(com.petualanganhuruf.game.TapResult.WRONG, s.tap(2, 600))
+        assertEquals(0, s.score)
+        assertEquals(com.petualanganhuruf.game.TapResult.POPPED, s.tap(1, 700))
+        assertEquals(1, s.score)
+        assertTrue(s.targetHit)
+        assertEquals(com.petualanganhuruf.game.TapResult.IGNORED, s.tap(1, 800))
+    }
+}

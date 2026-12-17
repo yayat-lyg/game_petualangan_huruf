@@ -34,6 +34,8 @@ class LetterListener(
     private val onNotice: (String?) -> Unit = {},
     /** Dipanggil saat sesi 'ketuk untuk bicara' berakhir (ada hasil, tidak ada suara, atau error). */
     private val onIdle: () -> Unit = {},
+    /** Mikrofon benar-benar siap menangkap suara (mulai bicara setelah ini). */
+    private val onReady: () -> Unit = {},
 ) {
     private val appContext = context.applicationContext
     private val main = Handler(Looper.getMainLooper())
@@ -42,7 +44,7 @@ class LetterListener(
         var rec: SpeechRecognizer? = null
         var listening = false
         val callbacks = object : RecognitionListener {
-            override fun onReadyForSpeech(params: Bundle?) { badErrors = 0; packRetries = 0; onNotice(null) }
+            override fun onReadyForSpeech(params: Bundle?) { badErrors = 0; packRetries = 0; onNotice(null); onReady() }
             override fun onBeginningOfSpeech() { badErrors = 0 }
             override fun onRmsChanged(rmsdB: Float) {}
             override fun onBufferReceived(buffer: ByteArray?) {}
@@ -97,6 +99,8 @@ class LetterListener(
     private var active = false
     /** Mode ketuk-untuk-bicara: satu sesi mendengar, lalu berhenti. */
     private var once = false
+    /** Tombol mikrofon sedang ditahan. */
+    private var holding = false
     private var dual = true
     private var standbyRefused = 0
     private var badErrors = 0
@@ -189,12 +193,13 @@ class LetterListener(
 
     /** Sesi selesai: lanjut mendengar (mode terus) atau berhenti (mode ketuk). */
     private fun next(delayMs: Long) {
-        if (once) finishOnce() else ensureListening(delayMs)
+        if (once && !holding) finishOnce() else ensureListening(delayMs)
     }
 
     private fun finishOnce() {
         main.removeCallbacks(onceTimeout)
         active = false
+        holding = false
         for (s in slots) { s.listening = false }
         main.removeCallbacks(ensureRunnable)
         onIdle()
@@ -211,18 +216,33 @@ class LetterListener(
         main.postDelayed(ensureRunnable, delayMs)
     }
 
-    /** Ketuk untuk bicara: satu sesi mendengar. False bila HP tidak punya pengenal suara. */
-    fun listenOnce(): Boolean {
+    /**
+     * Tahan untuk bicara: mulai mendengar saat tombol ditekan. Bila sesi berakhir sendiri (jeda diam) selagi tombol
+     * masih ditahan, mendengar lagi. False bila HP tidak punya pengenal suara.
+     */
+    fun holdStart(): Boolean {
         if (active) return true
         if (slots[0].rec == null && !createRecognizers(preferOnDevice = true)) return false
         once = true
+        holding = true
         active = true
         badErrors = 0
         main.removeCallbacks(ensureRunnable)
         startSlot(slots[0])
-        // Pengaman: sesi yang tidak pernah menjawab tidak boleh membuat tombol macet.
-        main.postDelayed(onceTimeout, ONCE_TIMEOUT_MS)
+        main.removeCallbacks(onceTimeout)
+        main.postDelayed(onceTimeout, MAX_HOLD_MS)
         return true
+    }
+
+    /** Tombol dilepas: minta pengenal langsung menyelesaikan hasil tanpa menunggu jeda diam. */
+    fun holdEnd() {
+        if (!active || !once) return
+        holding = false
+        val live = slots.filter { it.listening }
+        if (live.isEmpty()) { finishOnce(); return }
+        live.forEach { runCatching { it.rec?.stopListening() } }
+        main.removeCallbacks(onceTimeout)
+        main.postDelayed(onceTimeout, RELEASE_TIMEOUT_MS) // pengaman bila hasil tak kunjung datang
     }
 
     private val onceTimeout = Runnable {
@@ -271,7 +291,8 @@ class LetterListener(
         const val ERROR_LANGUAGE_NOT_SUPPORTED = 12
         const val ERROR_LANGUAGE_UNAVAILABLE = 13
         private const val MAX_PACK_RETRIES = 20
-        private const val ONCE_TIMEOUT_MS = 6_000L
+        private const val MAX_HOLD_MS = 20_000L
+        private const val RELEASE_TIMEOUT_MS = 2_500L
 
         fun isAvailable(context: Context): Boolean =
             SpeechRecognizer.isRecognitionAvailable(context) ||

@@ -25,6 +25,8 @@ data class BalloonWave(val target: Char, val lower: Boolean, val balloons: List<
 
 enum class WaveEvent { NONE, HIT, MISSED, FINISHED }
 
+enum class TapResult { POPPED, WRONG, IGNORED }
+
 /**
  * Status satu ronde "Balon Huruf". Waktu dikirim dari luar (ms) sehingga logikanya bisa diuji tanpa Android.
  * Satu objek stabil per ronde, sama seperti [GameSession].
@@ -80,6 +82,23 @@ class BalloonSession(val waves: List<BalloonWave>) {
         return true
     }
 
+    /** Balon salah disentuh pada gelombang ini, beserta waktu sentuhan terakhir (untuk animasi goyang). */
+    var wrongTaps by mutableStateOf(mapOf<Int, Long>())
+        private set
+
+    /**
+     * Sentuhan pada balon [i]: hanya balon berisi huruf target yang pecah. Balon lain hanya bergoyang,
+     * tanpa poin dan tanpa mengurangi apa pun.
+     */
+    fun tap(i: Int, now: Long): TapResult {
+        if (finished || i !in wave.balloons.indices || !alive(i, now)) return TapResult.IGNORED
+        if (wave.balloons[i].letter != wave.target) {
+            wrongTaps = wrongTaps + (i to now)
+            return TapResult.WRONG
+        }
+        return if (pop(i, now)) TapResult.POPPED else TapResult.IGNORED
+    }
+
     /** Hasil pengenalan suara: meletuskan semua balon terlihat yang hurufnya diucapkan. */
     fun hear(heard: Collection<String>, now: Long): List<Int> {
         if (finished) return emptyList()
@@ -91,6 +110,7 @@ class BalloonSession(val waves: List<BalloonWave>) {
     /** Mulai ulang gelombang saat ini (mis. setelah aplikasi kembali dari latar belakang). */
     fun restartWave(now: Long) {
         popped = emptyMap()
+        wrongTaps = emptyMap()
         targetPoppedAt = -1L
         targetHit = false
         waveStartMs = now
@@ -109,6 +129,7 @@ class BalloonSession(val waves: List<BalloonWave>) {
         }
         waveIndex++
         popped = emptyMap()
+        wrongTaps = emptyMap()
         targetPoppedAt = -1L
         targetHit = false
         waveStartMs = now

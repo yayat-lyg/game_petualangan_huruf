@@ -28,6 +28,8 @@ object Phrases {
     val BALLOON_MISS = listOf("Tidak apa-apa! Ayo coba huruf berikutnya.")
 
     fun balloonPrompt(info: LetterInfo): List<String> = listOf("Ucapkan huruf ${info.spoken}!")
+    /** Sama persis dengan petunjuk game Cari Huruf, jadi rekamannya sudah ada. */
+    fun balloonWrong(info: LetterInfo): List<String> = listOf("Ayo coba lagi! Cari huruf ${info.spoken}.")
     fun balloonPop(info: LetterInfo): List<String> = listOf("Hebat! Itu huruf ${info.spoken}!")
 
     private val statics = listOf(BALLOON_INTRO, BALLOON_MIC, BALLOON_MISS, HELLO, HELLO_TAP, PLAY_MENU, WORD_BOOK, REST, FINISH, PROGRESS_HAS, PROGRESS_NONE)
@@ -81,6 +83,7 @@ object Phrases {
             out += wordOnly(info.word)
             out += balloonPrompt(info)
             out += balloonPop(info)
+            out += balloonWrong(info)
         }
         Curriculum.words.forEach { out += word(it.word) }
         Curriculum.syllablesUpToStage(4).forEach { out += syllable(it) }

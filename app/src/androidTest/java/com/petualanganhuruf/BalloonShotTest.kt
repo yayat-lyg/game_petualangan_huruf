@@ -63,17 +63,21 @@ class BalloonShotTest {
         rule.onNode(hasText("Main dengan sentuhan")).performClick()
         rule.mainClock.advanceTimeBy(5500)
         shot("b_2_playing")
-        // balon yang terlihat dan bisa disentuh: node klik berisi satu huruf
+        // Sentuh balon satu per satu: yang salah tidak boleh pecah (skor tetap 0), yang benar (target) pecah.
         val letters = ('A'..'Z').map { it.toString() } + ('a'..'z').map { it.toString() }
-        var popped = false
-        for (l in letters) {
-            val n = rule.onAllNodes(hasClickAction() and hasText(l))
-            if (n.fetchSemanticsNodes().isNotEmpty()) { n.onFirst().performClick(); popped = true; break }
+        val tappable = letters.filter { rule.onAllNodes(hasClickAction() and hasText(it)).fetchSemanticsNodes().isNotEmpty() }
+        check(tappable.size >= 2) { "butuh minimal 2 balon terlihat, ada $tappable" }
+        var wrongSeen = false
+        for (l in tappable) {
+            rule.onAllNodes(hasClickAction() and hasText(l)).onFirst().performClick()
+            rule.mainClock.advanceTimeBy(120)
+            if (rule.onAllNodes(hasText("⭐ 1")).fetchSemanticsNodes().isNotEmpty()) break
+            wrongSeen = true
+            check(rule.onAllNodes(hasText("⭐ 0")).fetchSemanticsNodes().isNotEmpty()) { "balon salah ($l) tidak boleh menambah skor" }
         }
-        check(popped) { "tidak ada balon yang bisa disentuh" }
-        rule.mainClock.advanceTimeBy(250)
         shot("b_3_popped")
-        rule.onNode(hasText("⭐ 1")).assertExists()
+        check(rule.onAllNodes(hasText("⭐ 1")).fetchSemanticsNodes().isNotEmpty()) { "balon target tidak pecah" }
+        check(wrongSeen || tappable.size >= 1)
         rule.mainClock.autoAdvance = true
     }
 }

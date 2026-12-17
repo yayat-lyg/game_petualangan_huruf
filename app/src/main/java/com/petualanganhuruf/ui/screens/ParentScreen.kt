@@ -202,7 +202,7 @@ private fun SettingsTab(vm: AppViewModel) {
         SwitchRow("Suara pemandu (ucapan)", s.voiceOn) { v -> upd { it.copy(voiceOn = v) } }
         SwitchRow("Efek suara", s.sfxOn) { v -> upd { it.copy(sfxOn = v) } }
         SwitchRow("Musik latar", s.musicOn) { v -> upd { it.copy(musicOn = v) } }
-        SwitchRow("Balon Huruf: ketuk tombol mikrofon untuk bicara (mati = mendengar terus)", s.tapToTalk) { v -> upd { it.copy(tapToTalk = v) } }
+        SwitchRow("Balon Huruf: tahan tombol mikrofon untuk bicara (mati = mendengar terus)", s.tapToTalk) { v -> upd { it.copy(tapToTalk = v) } }
         var rate by remember(s.speechRate) { mutableStateOf(s.speechRate) }
         Body("Kecepatan bicara: ${"%.1f".format(rate)}x (lebih pelan lebih mudah diikuti)")
         Slider(
