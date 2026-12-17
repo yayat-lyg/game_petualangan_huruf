@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
 OUT = os.path.join(ROOT, "app", "src", "main", "res", "drawable-nodpi")
 CUR = os.path.join(ROOT, "app", "src", "main", "java", "com", "petualanganhuruf", "data", "Curriculum.kt")
-UI = "⬅️ 🔊 🏠 📖 🎮 📚 ⭐ 🔒 🌙 💞 🔍 🧩 🖼️ 👂 🎵 🔁 ✔️".split()
+UI = "⬅️ 🔊 🏠 📖 🎮 📚 ⭐ 🔒 🌙 💞 🔍 🧩 🖼️ 👂 🎵 🔁 ✔️ 🎈 🎤".split()
 
 
 def res_name(e):  # harus sama dengan EmojiRes.kt

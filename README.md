@@ -1,6 +1,6 @@
 # Petualangan Huruf
 
-Game edukasi pengenalan huruf untuk balita usia 2–3 tahun. Aplikasi Android native (Kotlin, Jetpack Compose, Material 3), **sepenuhnya offline**: tanpa iklan, internet, kamera, mikrofon, login, maupun analitik.
+Game edukasi pengenalan huruf untuk balita usia 2–3 tahun. Aplikasi Android native (Kotlin, Jetpack Compose, Material 3), **sepenuhnya offline**: tanpa iklan, internet, kamera, login, maupun analitik. Mikrofon hanya dipakai di satu game (Balon Huruf) dan baru diminta saat game itu dibuka.
 
 ## Preview
 
@@ -11,7 +11,8 @@ Game edukasi pengenalan huruf untuk balita usia 2–3 tahun. Aplikasi Android na
 ## Fitur
 
 - 3 mode huruf: HURUF BESAR, huruf kecil, dan gabungan (Aa).
-- 7 permainan: Cari Huruf, Cocokkan Huruf, Gambar & Huruf, Pasangan Huruf, Dengar & Pilih, Kata & Gambar, Suku Kata.
+- 8 permainan: Cari Huruf, Cocokkan Huruf, Gambar & Huruf, Pasangan Huruf, Dengar & Pilih, Kata & Gambar, Suku Kata, dan **Balon Huruf**.
+- **Balon Huruf:** balon berisi huruf naik pelan dari bawah ke atas, beberapa sekaligus. Anak menyebut huruf di balon, balonnya meletus dan poinnya bertambah. Pengenalan suara memakai layanan bawaan HP (di Android 13+ dengan model bahasa terpasang, sepenuhnya di perangkat). Rekaman tidak disimpan. Bila izin mikrofon ditolak atau HP tidak mendukung, balon bisa disentuh.
 - Kurikulum 4 tahap untuk 30 hari, dengan soal yang lebih sering mengangkat huruf yang masih lemah.
 - Penguasaan huruf dihitung dari jawaban pertama di beberapa sesi berbeda, bukan satu kali benar.
 - Dashboard orang tua di balik gerbang perkalian: progres, pengaturan, jadwal dan saran. Ada pembatas waktu bermain dan waktu istirahat.

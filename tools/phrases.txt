@@ -1,3 +1,4 @@
+Aku mau mendengar suaramu. Minta orang tua menekan Izinkan, ya!
 Ayam dimulai dengan huruf apa?
 Ayo bermain dan mengenal huruf!
 Ayo cari huruf a!
@@ -178,6 +179,7 @@ Ayo coba lagi! Dengarkan... ye.
 Ayo coba lagi! Dengarkan... zet.
 Ayo istirahat dulu ya. Sampai jumpa lagi!
 Ayo main, kumpulkan bintang!
+Ayo pecahkan balon! Ucapkan huruf yang ada di dalam balon.
 Betul! Ayam dimulai dengan huruf a!
 Betul! Bola dimulai dengan huruf be!
 Betul! Cicak dimulai dengan huruf ce!
@@ -487,7 +489,34 @@ Pisang dimulai dengan huruf apa?
 Quran dimulai dengan huruf apa?
 Rumah dimulai dengan huruf apa?
 Sapi dimulai dengan huruf apa?
+Tidak apa-apa! Ayo coba huruf berikutnya.
 Tomat dimulai dengan huruf apa?
+Ucapkan huruf a!
+Ucapkan huruf be!
+Ucapkan huruf ce!
+Ucapkan huruf de!
+Ucapkan huruf e!
+Ucapkan huruf ef!
+Ucapkan huruf eks!
+Ucapkan huruf el!
+Ucapkan huruf em!
+Ucapkan huruf en!
+Ucapkan huruf er!
+Ucapkan huruf es!
+Ucapkan huruf fe!
+Ucapkan huruf ge!
+Ucapkan huruf ha!
+Ucapkan huruf i!
+Ucapkan huruf je!
+Ucapkan huruf ka!
+Ucapkan huruf ki!
+Ucapkan huruf o!
+Ucapkan huruf pe!
+Ucapkan huruf te!
+Ucapkan huruf u!
+Ucapkan huruf we!
+Ucapkan huruf ye!
+Ucapkan huruf zet!
 Ular dimulai dengan huruf apa?
 Vas bunga dimulai dengan huruf apa?
 Wah, kamu hebat! Lihat bintang-bintangmu!

@@ -23,7 +23,14 @@ object Phrases {
     val PROGRESS_HAS = listOf("Wah, kamu hebat! Lihat bintang-bintangmu!")
     val PROGRESS_NONE = listOf("Ayo main, kumpulkan bintang!")
 
-    private val statics = listOf(HELLO, HELLO_TAP, PLAY_MENU, WORD_BOOK, REST, FINISH, PROGRESS_HAS, PROGRESS_NONE)
+    val BALLOON_INTRO = listOf("Ayo pecahkan balon! Ucapkan huruf yang ada di dalam balon.")
+    val BALLOON_MIC = listOf("Aku mau mendengar suaramu. Minta orang tua menekan Izinkan, ya!")
+    val BALLOON_MISS = listOf("Tidak apa-apa! Ayo coba huruf berikutnya.")
+
+    fun balloonPrompt(info: LetterInfo): List<String> = listOf("Ucapkan huruf ${info.spoken}!")
+    fun balloonPop(info: LetterInfo): List<String> = listOf("Hebat! Itu huruf ${info.spoken}!")
+
+    private val statics = listOf(BALLOON_INTRO, BALLOON_MIC, BALLOON_MISS, HELLO, HELLO_TAP, PLAY_MENU, WORD_BOOK, REST, FINISH, PROGRESS_HAS, PROGRESS_NONE)
 
     fun mode(m: LetterMode): List<String> = listOf(
         when (m) {
@@ -55,7 +62,7 @@ object Phrases {
     fun questionPhrases(seed: Int, perCombo: Int = 300): Set<String> {
         val out = HashSet<String>()
         val gen = QuestionGenerator(Random(seed))
-        for (type in GameType.entries) for (mode in LetterMode.entries) {
+        for (type in GameType.entries.filter { it != GameType.BALLOON }) for (mode in LetterMode.entries) {
             val s = Settings(stage = 4, stage4Unlocked = true, letterMode = mode, materialChoice = MaterialChoice.ALL)
             repeat(perCombo) {
                 val q = gen.next(type, s, Progress())
@@ -72,6 +79,8 @@ object Phrases {
         for (info in Curriculum.letters) {
             LetterMode.entries.forEach { out += learn(info, it) }
             out += wordOnly(info.word)
+            out += balloonPrompt(info)
+            out += balloonPop(info)
         }
         Curriculum.words.forEach { out += word(it.word) }
         Curriculum.syllablesUpToStage(4).forEach { out += syllable(it) }

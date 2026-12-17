@@ -212,6 +212,12 @@ private fun SettingsTab(vm: AppViewModel) {
             Soft("Suara pemandu memakai rekaman suara AI bawaan aplikasi (intonasi alami, tanpa internet). Suara bawaan HP hanya dipakai bila ada kalimat tanpa rekaman.")
         }
         Soft(
+            "Game Balon Huruf memakai mikrofon agar anak bisa menyebut huruf. Izin mikrofon baru diminta saat game itu dibuka, " +
+                "suara tidak direkam atau disimpan oleh aplikasi, dan aplikasi tidak punya akses internet. Pengenalan suara dilakukan oleh " +
+                "layanan suara bawaan HP; di Android 13+ dengan model bahasa terpasang, prosesnya sepenuhnya di HP. " +
+                "Bila izin ditolak, game tetap bisa dimainkan dengan sentuhan.",
+        )
+        Soft(
             when (voice) {
                 VoiceStatus.INDONESIAN -> "Suara bahasa Indonesia siap dipakai."
                 VoiceStatus.FALLBACK -> "Suara bahasa Indonesia belum terpasang di perangkat ini. Buka Pengaturan Android › Text-to-speech, lalu unduh data suara Bahasa Indonesia agar pelafalan benar."
