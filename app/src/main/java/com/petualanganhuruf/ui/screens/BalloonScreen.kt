@@ -131,9 +131,11 @@ fun BalloonScreen(vm: AppViewModel) {
             vm.speakList(Phrases.balloonPop(Curriculum.letter(w.balloons[popped.first()].letter)))
         }
     }
-    val handleHeard = rememberUpdatedState<(List<String>) -> Unit> { words ->
+    val handleHeard = rememberUpdatedState<(List<String>) -> Boolean> { words ->
         heardText = words.first()
-        handlePops.value(session.hear(words, now))
+        val popped = session.hear(words, now)
+        handlePops.value(popped)
+        popped.isNotEmpty()
     }
 
     val listener = remember {

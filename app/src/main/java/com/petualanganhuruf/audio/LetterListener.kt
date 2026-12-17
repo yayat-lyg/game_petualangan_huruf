@@ -23,7 +23,8 @@ import android.speech.SpeechRecognizer
 class LetterListener(
     context: Context,
     private val shouldIgnore: () -> Boolean,
-    private val onHeard: (List<String>) -> Unit,
+    /** Mengembalikan true bila ucapan dipakai (mis. balon meletus) sehingga pendengar boleh langsung mulai ulang. */
+    private val onHeard: (List<String>) -> Boolean,
     private val onFatal: (Int) -> Unit,
     private val onNotice: (String?) -> Unit = {},
 ) {
@@ -50,6 +51,10 @@ class LetterListener(
         putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
         putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5)
         putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
+        // Ucapan huruf sangat singkat: jangan menunggu jeda diam lama sebelum hasil dianggap selesai.
+        putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 400L)
+        putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 300L)
+        putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS, 200L)
         putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, appContext.packageName)
     }
 
@@ -61,16 +66,16 @@ class LetterListener(
         override fun onEndOfSpeech() {}
         override fun onEvent(eventType: Int, params: Bundle?) {}
 
-        override fun onPartialResults(partialResults: Bundle?) = deliver(partialResults)
+        override fun onPartialResults(partialResults: Bundle?) = deliver(partialResults, partial = true)
 
         override fun onResults(results: Bundle?) {
-            deliver(results)
-            restart(120)
+            deliver(results, partial = false)
+            restart(20)
         }
 
         override fun onError(error: Int) {
             when (error) {
-                SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> { badErrors = 0; restart(150) }
+                SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> { badErrors = 0; restart(30) }
                 SpeechRecognizer.ERROR_RECOGNIZER_BUSY -> restart(900)
                 SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> fatal(error)
                 ERROR_LANGUAGE_NOT_SUPPORTED, ERROR_LANGUAGE_UNAVAILABLE -> languagePackMissing(error)
@@ -99,12 +104,17 @@ class LetterListener(
         }
     }
 
-    private fun deliver(b: Bundle?) {
+    private fun deliver(b: Bundle?, partial: Boolean) {
         val list = b?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.filter { it.isNotBlank() } ?: return
         if (list.isEmpty()) return
         lastHeard = list.first()
         if (shouldIgnore()) return
-        onHeard(list)
+        val used = onHeard(list)
+        // Sudah terpakai dari hasil sementara: tidak perlu menunggu hasil final, langsung dengarkan lagi.
+        if (used && partial && active) {
+            runCatching { recognizer?.cancel() }
+            restart(0)
+        }
     }
 
     private fun fatal(code: Int) {

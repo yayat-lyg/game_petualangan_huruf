@@ -50,7 +50,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Mikrofon harus mengabaikan suara saat Kiko berbicara (dan sesaat sesudahnya) agar tidak mendengar dirinya sendiri. */
     fun micShouldIgnore(): Boolean =
-        speakingNow || android.os.SystemClock.uptimeMillis() - speechEndedAt < 700
+        speakingNow || android.os.SystemClock.uptimeMillis() - speechEndedAt < 350
 
     val settings: StateFlow<Settings> = repo.settings.stateIn(viewModelScope, SharingStarted.Eagerly, Settings())
     val progress: StateFlow<Progress> = repo.progress.stateIn(viewModelScope, SharingStarted.Eagerly, Progress())
