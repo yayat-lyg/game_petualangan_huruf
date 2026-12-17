@@ -18,30 +18,91 @@ import android.speech.SpeechRecognizer
  * tetap bisa mengirim audio ke penyedia layanan suaranya. Aplikasi ini sendiri tidak menyimpan rekaman
  * dan tidak memiliki izin internet.
  *
+ * Mengurangi jeda: pengenal bawaan HP hanya bisa satu sesi mendengar sekali jalan, dan membuka mikrofon
+ * lagi butuh ±0,4 detik. Karena itu dipakai DUA pengenal bergantian: begitu anak selesai bicara, pengenal
+ * kedua langsung dibuka sementara yang pertama menyelesaikan hasilnya, sehingga hampir selalu ada yang siap.
+ * Bila layanan HP menolak dua sesi bersamaan, otomatis kembali ke satu pengenal.
+ *
  * Semua pemanggilan harus dari thread utama.
  */
 class LetterListener(
     context: Context,
     private val shouldIgnore: () -> Boolean,
-    /** Mengembalikan true bila ucapan dipakai (mis. balon meletus) sehingga pendengar boleh langsung mulai ulang. */
+    /** Mengembalikan true bila ucapan dipakai (mis. balon meletus) sehingga sesi itu boleh langsung diganti. */
     private val onHeard: (List<String>) -> Boolean,
     private val onFatal: (Int) -> Unit,
     private val onNotice: (String?) -> Unit = {},
-) : VoiceInput {
+) {
     private val appContext = context.applicationContext
     private val main = Handler(Looper.getMainLooper())
-    private var recognizer: SpeechRecognizer? = null
+
+    private inner class Slot(val id: Int) {
+        var rec: SpeechRecognizer? = null
+        var listening = false
+        val callbacks = object : RecognitionListener {
+            override fun onReadyForSpeech(params: Bundle?) { badErrors = 0; packRetries = 0; onNotice(null) }
+            override fun onBeginningOfSpeech() { badErrors = 0 }
+            override fun onRmsChanged(rmsdB: Float) {}
+            override fun onBufferReceived(buffer: ByteArray?) {}
+            override fun onEvent(eventType: Int, params: Bundle?) {}
+
+            override fun onEndOfSpeech() {
+                // Anak selesai bicara: buka pengenal cadangan sekarang, selagi yang ini menyelesaikan hasil.
+                if (active && dual) startSlot(other(this@Slot))
+            }
+
+            override fun onPartialResults(partialResults: Bundle?) {
+                if (deliver(partialResults) && active) {
+                    // Sudah terpakai dari hasil sementara: tutup sesi ini, yang lain mengambil alih.
+                    listening = false
+                    runCatching { rec?.cancel() }
+                    ensureListening(0)
+                }
+            }
+
+            override fun onResults(results: Bundle?) {
+                listening = false
+                deliver(results)
+                ensureListening(20)
+            }
+
+            override fun onError(error: Int) {
+                listening = false
+                when (error) {
+                    SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> { badErrors = 0; ensureListening(30) }
+                    SpeechRecognizer.ERROR_RECOGNIZER_BUSY -> {
+                        // Dua sesi bersamaan ditolak layanan: pakai satu pengenal saja.
+                        if (other(this@Slot).listening && ++standbyRefused >= 2) dual = false
+                        ensureListening(250)
+                    }
+                    SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> fatal(error)
+                    ERROR_LANGUAGE_NOT_SUPPORTED, ERROR_LANGUAGE_UNAVAILABLE -> languagePackMissing(this@Slot, error)
+                    SpeechRecognizer.ERROR_CLIENT -> {
+                        // Biasanya "sesi sebelumnya belum ditutup": tutup paksa, beri waktu, lalu mulai lagi.
+                        runCatching { rec?.cancel() }
+                        if (other(this@Slot).listening && ++standbyRefused >= 3) dual = false
+                        if (++badErrors >= 12) fatal(error) else ensureListening(450)
+                    }
+                    else -> if (++badErrors >= 6) fatal(error) else ensureListening(600)
+                }
+            }
+        }
+    }
+
+    private val slots = listOf(Slot(0), Slot(1))
+    private fun other(s: Slot) = if (s === slots[0]) slots[1] else slots[0]
+
     private var active = false
+    private var dual = true
+    private var standbyRefused = 0
     private var badErrors = 0
-    private var triedStandard = false
-    private var downloadRequested = false
     private var packRetries = 0
+    private var downloadRequested = false
+    private var triedStandard = false
 
     /** True bila pengenalan berjalan di perangkat (bukan layanan umum). */
-    override var onDevice: Boolean = false
+    var onDevice: Boolean = false
         private set
-
-    override val label = "standar"
 
     var lastHeard: String = ""
         private set
@@ -60,137 +121,108 @@ class LetterListener(
         putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, appContext.packageName)
     }
 
-    private val listener = object : RecognitionListener {
-        override fun onReadyForSpeech(params: Bundle?) { badErrors = 0; packRetries = 0; onNotice(null) }
-        override fun onBeginningOfSpeech() { badErrors = 0 }
-        override fun onRmsChanged(rmsdB: Float) {}
-        override fun onBufferReceived(buffer: ByteArray?) {}
-        override fun onEndOfSpeech() {}
-        override fun onEvent(eventType: Int, params: Bundle?) {}
+    /** True bila ucapan dipakai oleh game. */
+    private fun deliver(b: Bundle?): Boolean {
+        val list = b?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.filter { it.isNotBlank() } ?: return false
+        if (list.isEmpty()) return false
+        lastHeard = list.first()
+        if (shouldIgnore()) return false
+        return onHeard(list)
+    }
 
-        override fun onPartialResults(partialResults: Bundle?) = deliver(partialResults, partial = true)
-
-        override fun onResults(results: Bundle?) {
-            deliver(results, partial = false)
-            restart(20)
-        }
-
-        override fun onError(error: Int) {
-            when (error) {
-                SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> { badErrors = 0; restart(30) }
-                SpeechRecognizer.ERROR_RECOGNIZER_BUSY -> restart(900)
-                SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> fatal(error)
-                ERROR_LANGUAGE_NOT_SUPPORTED, ERROR_LANGUAGE_UNAVAILABLE -> languagePackMissing(error)
-                SpeechRecognizer.ERROR_CLIENT -> {
-                    // Biasanya "sesi sebelumnya belum ditutup": tutup paksa, beri waktu, lalu mulai lagi.
-                    runCatching { recognizer?.cancel() }
-                    if (++badErrors >= 12) fatal(error) else restart(450)
-                }
-                else -> {
-                    if (++badErrors >= 6) fatal(error) else restart(600)
-                }
-            }
-        }
+    private fun fatal(code: Int) {
+        active = false
+        destroyRecognizers()
+        onFatal(code)
     }
 
     /**
      * Paket bahasa Indonesia untuk pengenalan suara offline belum terpasang. Minta sistem Android mengunduhnya
      * (unduhan dilakukan layanan suara HP, bukan aplikasi ini), lalu coba lagi beberapa kali.
      */
-    private fun languagePackMissing(error: Int) {
+    private fun languagePackMissing(slot: Slot, error: Int) {
         if (Build.VERSION.SDK_INT >= 33 && packRetries < MAX_PACK_RETRIES) {
             if (!downloadRequested) {
                 downloadRequested = true
-                runCatching { recognizer?.triggerModelDownload(intent) }
+                runCatching { slot.rec?.triggerModelDownload(intent) }
             }
             packRetries++
             onNotice("Mengunduh paket suara bahasa Indonesia… Pastikan HP tersambung internet, lalu tunggu sebentar.")
-            restart(8_000)
+            ensureListening(8_000)
+        } else if (slot.rec != null && onDevice && !triedStandard) {
+            // Model di perangkat tidak ada: coba pengenal umum HP sebelum menyerah.
+            triedStandard = true
+            if (createRecognizers(preferOnDevice = false)) ensureListening(100) else fatal(error)
         } else {
             fatal(error)
         }
     }
 
-    private fun deliver(b: Bundle?, partial: Boolean) {
-        val list = b?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.filter { it.isNotBlank() } ?: return
-        if (list.isEmpty()) return
-        lastHeard = list.first()
-        if (shouldIgnore()) return
-        val used = onHeard(list)
-        // Sudah terpakai dari hasil sementara: tidak perlu menunggu hasil final, langsung dengarkan lagi.
-        if (used && partial && active) {
-            runCatching { recognizer?.cancel() }
-            restart(300) // layanan perlu waktu menutup sesi lama sebelum sesi baru
+    private fun createRecognizers(preferOnDevice: Boolean): Boolean {
+        destroyRecognizers()
+        val useOnDevice = preferOnDevice && Build.VERSION.SDK_INT >= 33 && SpeechRecognizer.isOnDeviceRecognitionAvailable(appContext)
+        if (!useOnDevice && !SpeechRecognizer.isRecognitionAvailable(appContext)) return false
+        onDevice = useOnDevice
+        for (s in slots) {
+            s.listening = false
+            s.rec = (if (useOnDevice) SpeechRecognizer.createOnDeviceSpeechRecognizer(appContext)
+            else SpeechRecognizer.createSpeechRecognizer(appContext)).also { it.setRecognitionListener(s.callbacks) }
         }
-    }
-
-    private fun fatal(code: Int) {
-        active = false
-        destroyRecognizer()
-        onFatal(code)
-    }
-
-    private fun create(preferOnDevice: Boolean): Boolean {
-        destroyRecognizer()
-        val r: SpeechRecognizer? = when {
-            preferOnDevice && Build.VERSION.SDK_INT >= 33 && SpeechRecognizer.isOnDeviceRecognitionAvailable(appContext) -> {
-                onDevice = true
-                SpeechRecognizer.createOnDeviceSpeechRecognizer(appContext)
-            }
-            SpeechRecognizer.isRecognitionAvailable(appContext) -> {
-                onDevice = false
-                SpeechRecognizer.createSpeechRecognizer(appContext)
-            }
-            else -> null
-        }
-        recognizer = r?.also { it.setRecognitionListener(listener) }
-        return r != null
-    }
-
-    private fun switchToStandard() {
-        triedStandard = true
-        if (create(preferOnDevice = false)) restart(100) else fatal(SpeechRecognizer.ERROR_CLIENT)
-    }
-
-    /** Mulai mendengarkan. False bila HP tidak punya layanan pengenal suara sama sekali. */
-    override fun start(): Boolean {
-        if (active) return true
-        if (recognizer == null && !create(preferOnDevice = true)) return false
-        active = true
-        badErrors = 0
-        restart(0)
         return true
     }
 
-    private fun restart(delayMs: Long) {
-        main.removeCallbacksAndMessages(null)
+    private fun startSlot(s: Slot) {
+        if (!active || s.listening) return
+        val r = s.rec ?: return
+        s.listening = true
+        try {
+            r.startListening(intent)
+        } catch (e: Exception) {
+            s.listening = false
+            if (++badErrors >= 6) fatal(SpeechRecognizer.ERROR_CLIENT) else ensureListening(700)
+        }
+    }
+
+    private val ensureRunnable = Runnable {
+        if (active && slots.none { it.listening }) startSlot(slots[0].takeIf { !it.listening } ?: slots[1])
+    }
+
+    /** Pastikan setidaknya satu pengenal sedang mendengar (setelah jeda [delayMs]). */
+    private fun ensureListening(delayMs: Long) {
+        main.removeCallbacks(ensureRunnable)
         if (!active) return
-        main.postDelayed({
-            if (!active) return@postDelayed
-            try {
-                recognizer?.startListening(intent)
-            } catch (e: Exception) {
-                if (++badErrors >= 6) fatal(SpeechRecognizer.ERROR_CLIENT) else restart(700)
-            }
-        }, delayMs)
+        main.postDelayed(ensureRunnable, delayMs)
     }
 
-    override fun stop() {
+    /** Mulai mendengarkan. False bila HP tidak punya layanan pengenal suara sama sekali. */
+    fun start(): Boolean {
+        if (active) return true
+        if (slots[0].rec == null && !createRecognizers(preferOnDevice = true)) return false
+        active = true
+        badErrors = 0
+        ensureListening(0)
+        return true
+    }
+
+    fun stop() {
         active = false
-        main.removeCallbacksAndMessages(null)
-        runCatching { recognizer?.cancel() }
+        main.removeCallbacks(ensureRunnable)
+        for (s in slots) { s.listening = false; runCatching { s.rec?.cancel() } }
     }
 
-    private fun destroyRecognizer() {
-        main.removeCallbacksAndMessages(null)
-        runCatching { recognizer?.cancel() }
-        runCatching { recognizer?.destroy() }
-        recognizer = null
+    private fun destroyRecognizers() {
+        main.removeCallbacks(ensureRunnable)
+        for (s in slots) {
+            s.listening = false
+            runCatching { s.rec?.cancel() }
+            runCatching { s.rec?.destroy() }
+            s.rec = null
+        }
     }
 
-    override fun destroy() {
+    fun destroy() {
         active = false
-        destroyRecognizer()
+        destroyRecognizers()
     }
 
     companion object {

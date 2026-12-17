@@ -53,9 +53,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
-import com.petualanganhuruf.audio.BurstListener
 import com.petualanganhuruf.audio.LetterListener
-import com.petualanganhuruf.audio.VoiceInput
 import com.petualanganhuruf.audio.Sfx
 import com.petualanganhuruf.data.Curriculum
 import com.petualanganhuruf.data.GameType
@@ -140,47 +138,30 @@ fun BalloonScreen(vm: AppViewModel) {
         popped.isNotEmpty()
     }
 
-    // Mode "burst" (mikrofon terbuka terus, potong per ledakan suara) dicoba dulu; bila HP menolak, pakai mode standar.
-    var useBurst by remember { mutableStateOf(android.os.Build.VERSION.SDK_INT >= 33) }
-    var debugText by remember { mutableStateOf("") }
-    val listener: VoiceInput = remember(useBurst) {
-        if (useBurst) {
-            BurstListener(
-                ctx,
-                shouldIgnore = { vm.micShouldIgnore() },
-                onHeard = { handleHeard.value(it) },
-                onFatal = { useBurst = false; debugText = "mode burst ditolak HP, pakai mode standar" },
-                onDebug = { debugText = it },
-            )
-        } else {
-            LetterListener(
-                ctx,
-                shouldIgnore = { vm.micShouldIgnore() },
-                onHeard = { handleHeard.value(it) },
-                onFatal = { code ->
-                    tapMode = true
-                    notice = if (code == LetterListener.ERROR_LANGUAGE_UNAVAILABLE || code == LetterListener.ERROR_LANGUAGE_NOT_SUPPORTED) {
-                        "Paket suara bahasa Indonesia belum terpasang di HP (kode $code). Unduh lewat Pengaturan HP > Google > Suara > Pengenalan suara offline. Sementara itu balon bisa disentuh."
-                    } else {
-                        "Pengenal suara tidak bisa dipakai di HP ini (kode $code), jadi balon dipecahkan dengan sentuhan."
-                    }
-                },
-                onNotice = { notice = it },
-            )
-        }
+    val listener = remember {
+        LetterListener(
+            ctx,
+            shouldIgnore = { vm.micShouldIgnore() },
+            onHeard = { handleHeard.value(it) },
+            onFatal = { code ->
+                tapMode = true
+                notice = if (code == LetterListener.ERROR_LANGUAGE_UNAVAILABLE || code == LetterListener.ERROR_LANGUAGE_NOT_SUPPORTED) {
+                    "Paket suara bahasa Indonesia belum terpasang di HP (kode $code). Unduh lewat Pengaturan HP > Google > Suara > Pengenalan suara offline. Sementara itu balon bisa disentuh."
+                } else {
+                    "Pengenal suara tidak bisa dipakai di HP ini (kode $code), jadi balon dipecahkan dengan sentuhan."
+                }
+            },
+            onNotice = { notice = it },
+        )
     }
-    DisposableEffect(listener) { onDispose { listener.destroy() } }
+    DisposableEffect(Unit) { onDispose { listener.destroy() } }
 
     val listening = playing && granted && !tapMode && vm.foreground && !session.finished
-    DisposableEffect(listening, listener) {
+    DisposableEffect(listening) {
         if (listening) {
             if (!listener.start()) {
-                if (useBurst) {
-                    useBurst = false // HP tidak mendukung mode burst; coba mode standar
-                } else {
-                    tapMode = true
-                    notice = "HP ini tidak punya pengenal suara, jadi balon dipecahkan dengan sentuhan."
-                }
+                tapMode = true
+                notice = "HP ini tidak punya pengenal suara, jadi balon dipecahkan dengan sentuhan."
             } else {
                 onDevice = listener.onDevice
             }
@@ -252,7 +233,7 @@ fun BalloonScreen(vm: AppViewModel) {
                 nowProvider = { now },
                 tapMode = tapMode,
                 notice = notice,
-                heardProvider = { "[${listener.label}] " + (if (heardText.isBlank()) "" else "“$heardText” ") + debugText },
+                heardProvider = { if (heardText.isBlank()) "" else "“$heardText”" },
                 onDevice = onDevice,
                 onTap = { i -> handlePops.value(if (session.pop(i, now)) listOf(i) else emptyList()) },
             )
