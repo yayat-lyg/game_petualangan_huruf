@@ -20,7 +20,7 @@ class BalloonTest {
 
     @Test fun letterSpellingsDoNotCollide() {
         val seen = HashMap<String, Char>()
-        for (c in LetterSpeech.letters()) for (a in LetterSpeech.aliasesOf(c)) {
+        for (c in LetterSpeech.letters()) for (a in LetterSpeech.aliasesOf(c) + LetterSpeech.wordAliasesOf(c)) {
             val prev = seen.put(a, c)
             assertTrue("ejaan '$a' dipakai huruf $prev dan $c", prev == null)
         }
@@ -31,9 +31,19 @@ class BalloonTest {
         assertTrue(LetterSpeech.matches(listOf("huruf be"), 'B'))
         assertTrue(LetterSpeech.matches(listOf("ini", "de."), 'D'))
         assertTrue(LetterSpeech.matches(listOf("em"), 'm'))
-        assertFalse(LetterSpeech.matches(listOf("bola"), 'B'))
         assertFalse(LetterSpeech.matches(listOf("be"), 'A'))
         assertFalse(LetterSpeech.matches(emptyList(), 'A'))
+    }
+
+    @Test fun exampleWordAlsoWorks() {
+        assertTrue(LetterSpeech.matches(listOf("ayam"), 'A'))
+        assertTrue(LetterSpeech.matches(listOf("bola"), 'B'))
+        assertTrue(LetterSpeech.matches(listOf("es krim"), 'E'))
+        assertFalse("es krim bukan huruf S", LetterSpeech.matches(listOf("es krim"), 'S'))
+        assertTrue(LetterSpeech.matches(listOf("vas bunga"), 'V'))
+        for (info in com.petualanganhuruf.data.Curriculum.letters) {
+            assertTrue("kata ${info.word} untuk ${info.upper}", LetterSpeech.wordAliasesOf(info.upper).isNotEmpty())
+        }
     }
 
     @Test fun everyLetterIsRecognizableByItsSpokenName() {

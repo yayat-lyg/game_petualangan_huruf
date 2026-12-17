@@ -27,7 +27,8 @@ object Phrases {
     val BALLOON_MIC = listOf("Aku mau mendengar suaramu. Minta orang tua menekan Izinkan, ya!")
     val BALLOON_MISS = listOf("Tidak apa-apa! Ayo coba huruf berikutnya.")
 
-    fun balloonPrompt(info: LetterInfo): List<String> = listOf("Ucapkan huruf ${info.spoken}!")
+    /** Huruf lalu kata contohnya ("be untuk bola"; rekaman sama dengan layar Belajar), agar anak bisa menjawab dengan kata. */
+    fun balloonPrompt(info: LetterInfo): List<String> = listOf("Ucapkan huruf ${info.spoken}!", "${info.spoken} untuk ${info.word.lowercase()}")
     /** Sama persis dengan petunjuk game Cari Huruf, jadi rekamannya sudah ada. */
     fun balloonWrong(info: LetterInfo): List<String> = listOf("Ayo coba lagi! Cari huruf ${info.spoken}.")
     fun balloonPop(info: LetterInfo): List<String> = listOf("Hebat! Itu huruf ${info.spoken}!")

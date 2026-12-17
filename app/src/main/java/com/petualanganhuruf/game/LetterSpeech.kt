@@ -1,5 +1,7 @@
 package com.petualanganhuruf.game
 
+import com.petualanganhuruf.data.Curriculum
+
 /**
  * Mencocokkan hasil pengenalan suara dengan sebuah huruf.
  * Pengenal suara sering menulis nama huruf dengan ejaan berbeda ("be", "bi", "b"), jadi tiap huruf
@@ -36,13 +38,31 @@ object LetterSpeech {
         'Z' to setOf("z", "zet", "zed", "zat", "zee"),
     )
 
+    /**
+     * Kata contoh tiap huruf ("A untuk Ayam") juga diterima: kata jauh lebih mudah dikenali pengenal suara
+     * daripada satu huruf yang sangat singkat. Kata bermakna ganda dengan nama huruf (mis. "es" di "es krim") tidak dipakai.
+     */
+    private val extraWordAliases = mapOf(
+        'C' to setOf("cecak"), 'E' to setOf("krim", "eskrim"), 'Q' to setOf("kuran", "alquran", "alkuran"),
+        'V' to setOf("vas", "bunga", "vasbunga"), 'X' to setOf("silofon", "ksilofon", "xylophone"),
+    )
+    private val wordAliases: Map<Char, Set<String>> by lazy {
+        Curriculum.letters.associate { info ->
+            val w = info.word.lowercase()
+            val base = if (' ' in w) emptySet() else setOf(w)
+            info.upper to (base + extraWordAliases[info.upper].orEmpty())
+        }
+    }
+
+    fun wordAliasesOf(letter: Char): Set<String> = wordAliases[letter.uppercaseChar()].orEmpty()
+
     /** Pecah ucapan menjadi kata-kata huruf kecil tanpa tanda baca. */
     fun tokens(heard: String): List<String> =
-        heard.lowercase().split(Regex("[^\\p{L}]+")).filter { it.isNotEmpty() }
+        heard.lowercase().replace("es krim", "eskrim").replace("vas bunga", "vasbunga").split(Regex("[^\\p{L}]+")).filter { it.isNotEmpty() }
 
     /** Benar bila salah satu hasil pengenalan memuat ejaan dari [letter]. */
     fun matches(heard: Collection<String>, letter: Char): Boolean {
-        val names = aliases[letter.uppercaseChar()] ?: return false
+        val names = (aliases[letter.uppercaseChar()] ?: return false) + wordAliasesOf(letter)
         return heard.any { h -> tokens(h).any { it in names } }
     }
 

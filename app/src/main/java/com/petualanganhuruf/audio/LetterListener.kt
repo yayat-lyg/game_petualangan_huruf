@@ -9,6 +9,7 @@ import android.os.Looper
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
+import com.petualanganhuruf.data.Curriculum
 
 /**
  * Mendengarkan anak menyebut huruf. Dipakai game "Balon Huruf".
@@ -129,6 +130,13 @@ class LetterListener(
         putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 300L)
         putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS, 200L)
         putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, appContext.packageName)
+        // Beri tahu pengenal bahwa nama huruf (dan kata contohnya) sangat mungkin diucapkan (Android 13+).
+        if (Build.VERSION.SDK_INT >= 33) {
+            putStringArrayListExtra(
+                RecognizerIntent.EXTRA_BIASING_STRINGS,
+                ArrayList(Curriculum.letters.flatMap { listOf(it.spoken, "huruf ${it.spoken}", it.word.lowercase()) }.distinct()),
+            )
+        }
     }
 
     /** True bila ucapan dipakai oleh game. */

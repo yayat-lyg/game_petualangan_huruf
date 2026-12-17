@@ -363,7 +363,9 @@ private fun BalloonField(
                     if (w.lower) info.lower.toString() else info.upper.toString(),
                     fontFamily = Andika, fontWeight = FontWeight.Bold, fontSize = 34.sp, color = Palette.letterColor(w.target),
                 )
-                Text("(${w.target.let { Curriculum.letter(it).spoken }})", fontSize = 18.sp, color = Palette.InkSoft)
+                Text("untuk", fontSize = 16.sp, color = Palette.InkSoft)
+                com.petualanganhuruf.ui.components.PictureView(info.picture, Modifier, size = 40.dp)
+                Text(info.word, fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Palette.Ink)
             }
             Text("${session.waveIndex + 1}/${session.waves.size}", fontSize = 14.sp, color = Palette.InkSoft, modifier = Modifier.padding(top = 2.dp))
         }
