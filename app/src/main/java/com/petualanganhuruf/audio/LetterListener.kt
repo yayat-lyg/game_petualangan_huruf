@@ -25,6 +25,7 @@ class LetterListener(
     private val shouldIgnore: () -> Boolean,
     private val onHeard: (List<String>) -> Unit,
     private val onFatal: (Int) -> Unit,
+    private val onNotice: (String?) -> Unit = {},
 ) {
     private val appContext = context.applicationContext
     private val main = Handler(Looper.getMainLooper())
@@ -32,6 +33,8 @@ class LetterListener(
     private var active = false
     private var badErrors = 0
     private var triedStandard = false
+    private var downloadRequested = false
+    private var packRetries = 0
 
     /** True bila pengenalan berjalan di perangkat (bukan layanan umum). */
     var onDevice: Boolean = false
@@ -51,7 +54,7 @@ class LetterListener(
     }
 
     private val listener = object : RecognitionListener {
-        override fun onReadyForSpeech(params: Bundle?) { badErrors = 0 }
+        override fun onReadyForSpeech(params: Bundle?) { badErrors = 0; packRetries = 0; onNotice(null) }
         override fun onBeginningOfSpeech() {}
         override fun onRmsChanged(rmsdB: Float) {}
         override fun onBufferReceived(buffer: ByteArray?) {}
@@ -70,14 +73,29 @@ class LetterListener(
                 SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> { badErrors = 0; restart(150) }
                 SpeechRecognizer.ERROR_RECOGNIZER_BUSY -> restart(900)
                 SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> fatal(error)
-                ERROR_LANGUAGE_NOT_SUPPORTED, ERROR_LANGUAGE_UNAVAILABLE -> {
-                    // Model bahasa di perangkat belum ada: coba pengenal umum sebelum menyerah.
-                    if (onDevice && !triedStandard) switchToStandard() else fatal(error)
-                }
+                ERROR_LANGUAGE_NOT_SUPPORTED, ERROR_LANGUAGE_UNAVAILABLE -> languagePackMissing(error)
                 else -> {
                     if (++badErrors >= 6) fatal(error) else restart(600)
                 }
             }
+        }
+    }
+
+    /**
+     * Paket bahasa Indonesia untuk pengenalan suara offline belum terpasang. Minta sistem Android mengunduhnya
+     * (unduhan dilakukan layanan suara HP, bukan aplikasi ini), lalu coba lagi beberapa kali.
+     */
+    private fun languagePackMissing(error: Int) {
+        if (Build.VERSION.SDK_INT >= 33 && packRetries < MAX_PACK_RETRIES) {
+            if (!downloadRequested) {
+                downloadRequested = true
+                runCatching { recognizer?.triggerModelDownload(intent) }
+            }
+            packRetries++
+            onNotice("Mengunduh paket suara bahasa Indonesia… Pastikan HP tersambung internet, lalu tunggu sebentar.")
+            restart(8_000)
+        } else {
+            fatal(error)
         }
     }
 
@@ -162,6 +180,7 @@ class LetterListener(
         // Konstanta API 31/33 ditulis langsung agar tetap bisa dikompilasi dan aman di Android lama.
         const val ERROR_LANGUAGE_NOT_SUPPORTED = 12
         const val ERROR_LANGUAGE_UNAVAILABLE = 13
+        private const val MAX_PACK_RETRIES = 20
 
         fun isAvailable(context: Context): Boolean =
             SpeechRecognizer.isRecognitionAvailable(context) ||

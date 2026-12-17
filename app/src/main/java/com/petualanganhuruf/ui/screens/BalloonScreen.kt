@@ -141,10 +141,15 @@ fun BalloonScreen(vm: AppViewModel) {
             ctx,
             shouldIgnore = { vm.micShouldIgnore() },
             onHeard = { handleHeard.value(it) },
-            onFatal = {
+            onFatal = { code ->
                 tapMode = true
-                notice = "Pengenal suara tidak bisa dipakai di HP ini, jadi balon dipecahkan dengan sentuhan."
+                notice = if (code == LetterListener.ERROR_LANGUAGE_UNAVAILABLE || code == LetterListener.ERROR_LANGUAGE_NOT_SUPPORTED) {
+                    "Paket suara bahasa Indonesia belum terpasang di HP (kode $code). Unduh lewat Pengaturan HP > Google > Suara > Pengenalan suara offline. Sementara itu balon bisa disentuh."
+                } else {
+                    "Pengenal suara tidak bisa dipakai di HP ini (kode $code), jadi balon dipecahkan dengan sentuhan."
+                }
             },
+            onNotice = { notice = it },
         )
     }
     DisposableEffect(Unit) { onDispose { listener.destroy() } }
@@ -226,7 +231,7 @@ fun BalloonScreen(vm: AppViewModel) {
                 nowProvider = { now },
                 tapMode = tapMode,
                 notice = notice,
-                heardText = heardText,
+                heardProvider = { heardText },
                 onDevice = onDevice,
                 onTap = { i -> handlePops.value(if (session.pop(i, now)) listOf(i) else emptyList()) },
             )
@@ -266,7 +271,7 @@ private fun BalloonField(
     nowProvider: () -> Long,
     tapMode: Boolean,
     notice: String?,
-    heardText: String,
+    heardProvider: () -> String,
     onDevice: Boolean,
     onTap: (Int) -> Unit,
 ) {
@@ -314,11 +319,7 @@ private fun BalloonField(
                     modifier = Modifier.background(Color.White.copy(alpha = 0.85f), RoundedCornerShape(16.dp)).padding(horizontal = 10.dp, vertical = 4.dp),
                 )
             } else if (!tapMode) {
-                val shown = if (heardText.isBlank()) "🎤 Mendengarkan…" else "🎤 “$heardText”"
-                Text(
-                    shown, fontSize = 14.sp, color = Palette.InkSoft,
-                    modifier = Modifier.background(Color.White.copy(alpha = 0.8f), RoundedCornerShape(16.dp)).padding(horizontal = 12.dp, vertical = 4.dp),
-                )
+                HeardPill(heardProvider)
             }
         }
     }
@@ -349,17 +350,15 @@ private fun Balloon(
 
     Box(
         Modifier
-            .offset {
-                val now = nowProvider()
-                val poppedAt = session.popped[idx]
-                val p = if (poppedAt != null) session.progress(idx, poppedAt) ?: 0f else session.progress(idx, now) ?: 0f
-                val wob = sin((now / 900f + idx * 1.7f) * 2f * PI.toFloat() / 2.4f) * bwPx * 0.12f
-                IntOffset((spec.xFrac * wPx - bwPx / 2 + wob).toInt(), yFor(p).toInt())
-            }
             .size(bw, bh)
             .graphicsLayer {
                 val now = nowProvider()
                 val poppedAt = session.popped[idx]
+                // Posisi dibaca di fase gambar: tidak ada recomposition maupun layout per frame.
+                val pPos = if (poppedAt != null) session.progress(idx, poppedAt) ?: 0f else session.progress(idx, now) ?: 0f
+                val wob = sin((now / 900f + idx * 1.7f) * 2f * PI.toFloat() / 2.4f) * bwPx * 0.12f
+                translationX = spec.xFrac * wPx - bwPx / 2 + wob
+                translationY = yFor(pPos)
                 val p = session.progress(idx, now)
                 when {
                     poppedAt != null -> {
@@ -405,4 +404,14 @@ private fun Balloon(
             )
         }
     }
+}
+
+@Composable
+private fun HeardPill(heardProvider: () -> String) {
+    val heard = heardProvider()
+    val shown = if (heard.isBlank()) "🎤 Mendengarkan…" else "🎤 “$heard”"
+    Text(
+        shown, fontSize = 14.sp, color = Palette.InkSoft,
+        modifier = Modifier.background(Color.White.copy(alpha = 0.8f), RoundedCornerShape(16.dp)).padding(horizontal = 12.dp, vertical = 4.dp),
+    )
 }
