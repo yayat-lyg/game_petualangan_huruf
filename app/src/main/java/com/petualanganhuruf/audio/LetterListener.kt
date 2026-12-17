@@ -60,7 +60,7 @@ class LetterListener(
 
     private val listener = object : RecognitionListener {
         override fun onReadyForSpeech(params: Bundle?) { badErrors = 0; packRetries = 0; onNotice(null) }
-        override fun onBeginningOfSpeech() {}
+        override fun onBeginningOfSpeech() { badErrors = 0 }
         override fun onRmsChanged(rmsdB: Float) {}
         override fun onBufferReceived(buffer: ByteArray?) {}
         override fun onEndOfSpeech() {}
@@ -79,6 +79,11 @@ class LetterListener(
                 SpeechRecognizer.ERROR_RECOGNIZER_BUSY -> restart(900)
                 SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> fatal(error)
                 ERROR_LANGUAGE_NOT_SUPPORTED, ERROR_LANGUAGE_UNAVAILABLE -> languagePackMissing(error)
+                SpeechRecognizer.ERROR_CLIENT -> {
+                    // Biasanya "sesi sebelumnya belum ditutup": tutup paksa, beri waktu, lalu mulai lagi.
+                    runCatching { recognizer?.cancel() }
+                    if (++badErrors >= 12) fatal(error) else restart(450)
+                }
                 else -> {
                     if (++badErrors >= 6) fatal(error) else restart(600)
                 }
@@ -113,7 +118,7 @@ class LetterListener(
         // Sudah terpakai dari hasil sementara: tidak perlu menunggu hasil final, langsung dengarkan lagi.
         if (used && partial && active) {
             runCatching { recognizer?.cancel() }
-            restart(0)
+            restart(300) // layanan perlu waktu menutup sesi lama sebelum sesi baru
         }
     }
 
