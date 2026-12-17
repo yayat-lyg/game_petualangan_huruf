@@ -49,6 +49,7 @@ class BurstListener(
     private var clipsSent = 0
     private var clipsWithText = 0
     private var gotTextThisClip = false
+    private var readEnd: ParcelFileDescriptor? = null
 
     private val baseIntent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
         putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
@@ -102,8 +103,14 @@ class BurstListener(
         onFatal(code)
     }
 
+    private fun closeReadEnd() {
+        runCatching { readEnd?.close() }
+        readEnd = null
+    }
+
     private fun finishClip(noText: Boolean, reason: String) {
         main.removeCallbacks(watchdog)
+        closeReadEnd()
         busy = false
         if (noText) onDebug("klip tanpa teks ($reason)") else clipsWithText++
         // Tidak pernah ada teks dari beberapa klip berturut-turut: layanan kemungkinan mengabaikan audio kita.
@@ -225,6 +232,9 @@ class BurstListener(
         busy = true
         gotTextThisClip = false
         clipsSent++
+        // startListening berjalan async: ujung baca harus tetap terbuka sampai klip selesai diproses.
+        closeReadEnd()
+        readEnd = pipe[0]
         Thread({
             runCatching {
                 ParcelFileDescriptor.AutoCloseOutputStream(pipe[1]).use { it.write(pcm) }
@@ -241,8 +251,6 @@ class BurstListener(
             main.postDelayed(watchdog, WATCHDOG_MS)
         } catch (e: Exception) {
             finishClip(noText = true, reason = "gagal mulai")
-        } finally {
-            runCatching { pipe[0].close() }
         }
     }
 
@@ -252,6 +260,7 @@ class BurstListener(
         busy = false
         pending = null
         runCatching { recognizer?.cancel() }
+        closeReadEnd()
     }
 
     override fun destroy() {
